@@ -64,7 +64,7 @@
   .card h3 { margin:16px 0 8px; font-size:21px; letter-spacing:-.3px; } .card p { margin:0; color:var(--mut); }
   .card ul { list-style:none; padding:0; margin:16px 0 0; display:grid; gap:9px; } .card li { position:relative; padding-left:28px; font-size:15.5px; }
   .card li::before { content:""; position:absolute; left:0; top:7px; width:16px; height:9px; border-left:2.5px solid var(--red); border-bottom:2.5px solid var(--red); transform:rotate(-45deg) scale(.8); transform-origin:left; }
-  .zone { display:flex; align-items:center; gap:14px; padding:22px 24px; } .zone h3 { margin:0; font-size:19px; } .zone p { font-size:14.5px; } .zone.soon { opacity:.78; border-style:dashed; } .zone.soon p { color:var(--red); font-weight:700; } .zone .go { margin-left:auto; color:var(--red); font-weight:800; font-size:22px; }
+  .zone { display:flex; align-items:center; gap:14px; padding:22px 24px; } .zone h3 { margin:0; font-size:19px; } .zone p { font-size:14.5px; } .zone .go { margin-left:auto; color:var(--red); font-weight:800; font-size:22px; }
   /* sécurité */
   .dark { background:var(--ink); color:#fff; } .dark .kick { color:var(--gold); } .dark .lead { color:#b9aeaa; }
   .tips { display:grid; gap:14px; } .tip { display:flex; gap:16px; align-items:flex-start; background:var(--ink2); border:1px solid #3a2f2b; border-radius:16px; padding:20px 22px; }
@@ -104,7 +104,7 @@
 </div></div>
 
 <div class="strip"><div class="wrap stripIn">
-  <div class="pt"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><b data-t="p1">Stations de remplissage</b><span data-t="p1s">Carrefour, Léogâne, Gonaïves</span></div></div>
+  <div class="pt"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><b data-t="p1">Stations de remplissage</b><span data-t="p1s">Dans plusieurs régions d'Haïti</span></div></div>
   <div class="pt"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg></div><div><b data-t="p2">Livraison en vrac</b><span data-t="p2s">Par camion-citerne, au gallon</span></div></div>
   <div class="pt"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div><b data-t="p3">Rempli au compteur</b><span data-t="p3s">Devant vous, à chaque fois</span></div></div>
 </div></div>
@@ -125,9 +125,9 @@
 
 <section id="zones" style="padding-top:0"><div class="wrap">
   <div class="kick rv" data-t="z_k">Où nous trouver</div>
-  <h2 class="rv" data-t="z_h2">Une présence qui grandit en Haïti</h2>
-  <p class="lead rv" data-t="z_l">Nos stations et nos camions servent déjà ces zones, et d'autres arrivent. Votre zone n'est pas dans la liste ? Écrivez-nous quand même.</p>
-  <div class="cards c3" id="zGrid"></div>
+  <h2 class="rv" data-t="z_h2">Présents dans plusieurs régions d'Haïti</h2>
+  <p class="lead rv" data-t="z_l">Nos stations et nos camions servent déjà plusieurs villes, et nous grandissons. Dites-nous où vous êtes : nous vous indiquons la station la plus proche ou nous organisons une livraison.</p>
+  <div class="cta" id="zCta"></div>
 </div></section>
 
 <section class="band" id="station"><div class="wrap">
@@ -161,37 +161,34 @@
 <script>
 /* Ce que la direction donne : rien n'est inventé. Une ligne vide ne s'affiche pas. */
 var CONTACT = { tels: ['+509 4187 8810', '+509 4187 8805'], whatsappSurTels: true, mail: '' };   // numéros donnés par la direction le 26/11/2026
-var ZONES = [   // zones données par la direction le 27/11/2026 ; « bientot » = annoncé, pas encore ouvert. Pas d'adresse de station (décision de la direction).
-  { nom: 'Carrefour', ht: 'Kafou' }, { nom: 'Léogâne', ht: 'Leyogàn' }, { nom: 'Gonaïves', ht: 'Gonayiv' },
-  { nom: 'Petit-Goâve', ht: 'Ti Gwav', bientot: true }, { nom: 'Miragoâne', ht: 'Miragwàn', bientot: true }, { nom: 'Jacmel', ht: 'Jakmèl', bientot: true }];
 var IWA = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.900l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4zm-3.2 3.800c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.300s1 2.7 1.1 2.900c.100.2 1.9 3 4.7 4.1 2.3.900 2.8.700 3.3.700.5-.100 1.6-.700 1.8-1.3.200-.600.2-1.2.200-1.3-.100-.100-.300-.200-.500-.300l-1.8-.900c-.200-.100-.400-.100-.600.100l-.800 1c-.100.2-.300.2-.500.1-.300-.100-1.1-.400-2.1-1.3-.800-.700-1.3-1.5-1.4-1.8-.100-.200 0-.400.1-.500l.400-.500c.100-.200.2-.300.3-.500.1-.200 0-.400 0-.500l-.800-1.900c-.200-.500-.400-.500-.600-.500h-.500z"/></svg>';
 var ITEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';
 var IPIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.500A7 7 0 0 0 5 9.500C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 var T = {
   fr: { n1:'Services', n2:'Zones', n3:'Sécurité', n4:'Contact', n5:'Ouvrir une station', staff:'Espace employés', eye:'Propane · Haïti', h1:'Le propane, <em>près de chez vous</em>.', hsub:'Red Rebel Distribution remplit vos bonbonnes dans ses stations et livre le propane en vrac par camion-citerne.',
-    wa:'Écrire sur WhatsApp', call:'Appeler', find:'Nos zones', p1:'Stations de remplissage', p1s:'Carrefour, Léogâne, Gonaïves', p2:'Livraison en vrac', p2s:'Par camion-citerne, au gallon', p3:'Rempli au compteur', p3s:'Devant vous, à chaque fois',
+    wa:'Écrire sur WhatsApp', call:'Appeler', find:'Nos zones', p1:'Stations de remplissage', p1s:'Dans plusieurs régions d\'Haïti', p2:'Livraison en vrac', p2s:'Par camion-citerne, au gallon', p3:'Rempli au compteur', p3s:'Devant vous, à chaque fois',
     s_k:'Nos services', s_h2:'Du propane pour la maison et pour l\'entreprise', s_l:'Que vous veniez avec une bonbonne ou que vous attendiez le camion, vous payez ce que le compteur indique.',
     a_h:'Stations de remplissage', a_p:'Venez avec votre bonbonne : elle est remplie devant vous.', a1:'Bonbonnes de barbecue (20 lb)', a2:'Bonbonnes de 100 lb', a3:'Remplissage au compteur, au gallon',
     b_h:'Livraison en vrac', b_p:'Pour les stations de remplissage, les entreprises et les gros consommateurs.', b1:'Camion-citerne chez vous', b2:'Un bon de livraison à chaque passage', b3:'Un seul interlocuteur pour vos commandes',
-    z_k:'Où nous trouver', z_h2:'Une présence qui grandit en Haïti', z_l:'Nos stations et nos camions servent déjà ces zones, et d\'autres arrivent. Votre zone n\'est pas dans la liste ? Écrivez-nous quand même.', z_ask:'Stations et livraison en vrac', z_bientot:'Bientôt',
+    z_k:'Où nous trouver', z_h2:'Présents dans plusieurs régions d\'Haïti', z_l:'Nos stations et nos camions servent déjà plusieurs villes, et nous grandissons. Dites-nous où vous êtes : nous vous indiquons la station la plus proche ou nous organisons une livraison.', z_btn:'Trouver du propane près de chez moi', z_msg:'Bonjour, je cherche du propane. Je suis à : ',
     o_k:'Partenaires', o_h2:'Vous voulez ouvrir une station de propane ?', o_l:'Vous avez un commerce, un terrain ou un projet de station dans votre ville ? Parlons-en. Nous livrons le propane en vrac aux stations de remplissage.', o_btn:'Parler de mon projet', o_msg:'Bonjour, je voudrais parler d\'un projet de station de propane.',
     q_k:'Sécurité', q_h2:'Le propane en toute sécurité', q_l:'Quatre gestes simples à la maison.', tips:['Gardez toujours la bonbonne debout, dans un endroit aéré.', 'Fermez le robinet après chaque utilisation.', 'Pour chercher une fuite, utilisez de l\'eau savonneuse, jamais une flamme.', 'Si vous sentez le gaz : fermez le robinet, ouvrez portes et fenêtres, n\'allumez rien.'],
     c_k:'Contact', c_h2:'Parlons de votre propane', c_l:'Acheter du propane, commander en vrac, ouvrir une station, une réclamation : écrivez-nous ou appelez-nous.', c_tel:'Téléphone', c_mail:'Courriel', c_write:'Écrire', f_t:'Stations de remplissage et livraison de propane en vrac en Haïti.', f_c:'Propane · Haïti' },
   ht: { n1:'Sèvis', n2:'Zòn', n3:'Sekirite', n4:'Kontak', n5:'Louvri yon estasyon', staff:'Espas anplwaye', eye:'Pwopàn · Ayiti', h1:'Gaz pwopàn, <em>toupre lakay ou</em>.', hsub:'Red Rebel Distribution plen bonbòn ou nan estasyon li yo, epi li livre gaz pwopàn an gwo ak kamyon sitèn.',
-    wa:'Ekri nou sou WhatsApp', call:'Rele', find:'Zòn nou yo', p1:'Estasyon ranplisaj', p1s:'Kafou, Leyogàn, Gonayiv', p2:'Livrezon an gwo', p2s:'Ak kamyon sitèn, pa galon', p3:'Plen sou konntè', p3s:'Devan ou, chak fwa',
+    wa:'Ekri nou sou WhatsApp', call:'Rele', find:'Zòn nou yo', p1:'Estasyon ranplisaj', p1s:'Nan plizyè rejyon ann Ayiti', p2:'Livrezon an gwo', p2s:'Ak kamyon sitèn, pa galon', p3:'Plen sou konntè', p3s:'Devan ou, chak fwa',
     s_k:'Sèvis nou yo', s_h2:'Gaz pwopàn pou kay ak pou biznis', s_l:'Kit ou vini ak yon bonbòn, kit w ap tann kamyon an, ou peye sa konntè a make.',
     a_h:'Estasyon ranplisaj', a_p:'Vini ak bonbòn ou : nou plen li devan ou.', a1:'Bonbòn babekyou (20 liv)', a2:'Bonbòn 100 liv', a3:'Ranplisaj sou konntè, pa galon',
     b_h:'Livrezon an gwo', b_p:'Pou estasyon ranplisaj, antrepriz ak gwo konsomatè.', b1:'Kamyon sitèn lakay ou', b2:'Yon bon livrezon chak fwa nou pase', b3:'Yon sèl moun pou tout kòmand ou yo',
-    z_k:'Ki kote pou jwenn nou', z_h2:'Nou ap grandi toupatou ann Ayiti', z_l:'Estasyon nou yo ak kamyon nou yo deja ap sèvi zòn sa yo, e gen lòt k ap vini. Zòn ou pa nan lis la ? Ekri nou kanmenm.', z_ask:'Estasyon ak livrezon an gwo', z_bientot:'Byento',
+    z_k:'Ki kote pou jwenn nou', z_h2:'Nou la nan plizyè rejyon ann Ayiti', z_l:'Estasyon nou yo ak kamyon nou yo deja ap sèvi plizyè vil, e n ap grandi. Di nou ki kote ou ye : n ap di ou ki estasyon ki pi pre a oswa n ap òganize yon livrezon.', z_btn:'Jwenn gaz pwopàn toupre lakay mwen', z_msg:'Bonjou, m ap chèche gaz pwopàn. Mwen nan zòn : ',
     o_k:'Patnè', o_h2:'Ou vle louvri yon estasyon gaz pwopàn ?', o_l:'Ou gen yon biznis, yon teren oswa yon pwojè estasyon nan vil ou ? Ann pale. Nou livre gaz pwopàn an gwo bay estasyon ranplisaj yo.', o_btn:'Pale de pwojè mwen', o_msg:'Bonjou, mwen ta renmen pale de yon pwojè estasyon gaz pwopàn.',
     q_k:'Sekirite', q_h2:'Sèvi ak gaz pwopàn an sekirite', q_l:'Kat ti jès senp lakay ou.', tips:['Toujou kenbe bonbòn nan kanpe, yon kote ki gen bon van.', 'Fèmen wobinè a chak fwa ou fin sèvi.', 'Pou chèche yon fuit, sèvi ak dlo savon, pa janm sèvi ak flanm.', 'Si ou pran sant gaz : fèmen wobinè a, louvri pòt ak fenèt, pa limen anyen.'],
     c_k:'Kontak', c_h2:'Ann pale de gaz pwopàn ou', c_l:'Achte gaz pwopàn, kòmande an gwo, louvri yon estasyon, yon reklamasyon : ekri nou oswa rele nou.', c_tel:'Telefòn', c_mail:'Imèl', c_write:'Ekri', f_t:'Estasyon ranplisaj ak livrezon gaz pwopàn an gwo ann Ayiti.', f_c:'Pwopàn · Ayiti' },
   en: { n1:'Services', n2:'Areas', n3:'Safety', n4:'Contact', n5:'Open a station', staff:'Staff area', eye:'Propane · Haiti', h1:'Propane, <em>close to home</em>.', hsub:'Red Rebel Distribution fills your cylinders at its stations and delivers bulk propane by tanker truck.',
-    wa:'Message us on WhatsApp', call:'Call', find:'Our areas', p1:'Filling stations', p1s:'Carrefour, Léogâne, Gonaïves', p2:'Bulk delivery', p2s:'By tanker truck, by the gallon', p3:'Filled on the meter', p3s:'In front of you, every time',
+    wa:'Message us on WhatsApp', call:'Call', find:'Our areas', p1:'Filling stations', p1s:'In several regions of Haiti', p2:'Bulk delivery', p2s:'By tanker truck, by the gallon', p3:'Filled on the meter', p3s:'In front of you, every time',
     s_k:'Our services', s_h2:'Propane for homes and for businesses', s_l:'Whether you bring a cylinder or wait for the truck, you pay what the meter shows.',
     a_h:'Filling stations', a_p:'Bring your cylinder: it is filled in front of you.', a1:'Barbecue tanks (20 lb)', a2:'100 lb tanks', a3:'Filled on the meter, by the gallon',
     b_h:'Bulk delivery', b_p:'For filling stations, businesses and large users.', b1:'Tanker truck to your site', b2:'A delivery slip on every visit', b3:'One contact for all your orders',
-    z_k:'Where to find us', z_h2:'A growing presence across Haiti', z_l:'Our stations and trucks already serve these areas, and more are coming. Your area is not on the list? Write to us anyway.', z_ask:'Stations and bulk delivery', z_bientot:'Coming soon',
+    z_k:'Where to find us', z_h2:'Present in several regions of Haiti', z_l:'Our stations and trucks already serve several towns, and we are growing. Tell us where you are: we will point you to the nearest station or arrange a delivery.', z_btn:'Find propane near me', z_msg:'Hello, I am looking for propane. I am in: ',
     o_k:'Partners', o_h2:'Want to open a propane station?', o_l:'Do you have a business, a piece of land or a station project in your town? Let\'s talk. We deliver bulk propane to filling stations.', o_btn:'Talk about my project', o_msg:'Hello, I would like to talk about a propane station project.',
     q_k:'Safety', q_h2:'Using propane safely', q_l:'Four simple habits at home.', tips:['Always keep the cylinder upright, in a ventilated place.', 'Close the valve after every use.', 'To look for a leak, use soapy water, never a flame.', 'If you smell gas: close the valve, open doors and windows, and light nothing.'],
     c_k:'Contact', c_h2:'Let\'s talk about your propane', c_l:'Buying propane, a bulk order, opening a station, a complaint: write or call us.', c_tel:'Phone', c_mail:'Email', c_write:'Write', f_t:'Propane filling stations and bulk delivery in Haiti.', f_c:'Propane · Haiti' }
@@ -204,7 +201,7 @@ function lang(l) {
   var tel = (CONTACT.tels || [])[0] || '', num = tel.replace(/[^0-9]/g, ''), wa = CONTACT.whatsappSurTels && num ? 'https://wa.me/' + num : '';
   document.getElementById('heroCta').innerHTML = (wa ? '<a class="btn wa" href="' + wa + '">' + IWA + t.wa + '</a>' : '') + (tel ? '<a class="btn line" href="tel:+' + num + '">' + ITEL + t.call + '</a>' : '') + '<a class="btn line" href="#zones">' + t.find + '</a>';
   var fab = document.getElementById('fab'); fab.innerHTML = IWA; fab.href = wa || '#contact'; fab.style.display = wa ? '' : 'none';
-  document.getElementById('zGrid').innerHTML = ZONES.map(function (z) { return '<a class="card zone rv in' + (z.bientot ? ' soon' : '') + '" href="#contact"><div class="ic">' + IPIN + '</div><div><h3>' + esc(l === 'ht' && z.ht ? z.ht : z.nom) + '</h3><p>' + (z.bientot ? t.z_bientot : t.z_ask) + '</p></div><span class="go">→</span></a>'; }).join('');
+  document.getElementById('zCta').innerHTML = (wa ? '<a class="btn wa" href="' + wa + '?text=' + encodeURIComponent(t.z_msg) + '">' + IWA + t.z_btn + '</a>' : '') + (tel ? '<a class="btn line" href="tel:+' + num + '">' + ITEL + t.call + '</a>' : '');
   document.getElementById('ouvCta').innerHTML = (wa ? '<a class="btn wa" href="' + wa + '?text=' + encodeURIComponent(t.o_msg) + '">' + IWA + t.o_btn + '</a>' : '') + (tel ? '<a class="btn line" href="tel:+' + num + '">' + ITEL + t.call + '</a>' : '');
   document.getElementById('tips').innerHTML = t.tips.map(function (x, i) { return '<div class="tip rv in"><div class="num">' + (i + 1) + '</div><p>' + x + '</p></div>'; }).join('');
   var c = [];
