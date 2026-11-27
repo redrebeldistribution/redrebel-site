@@ -72,6 +72,12 @@
   /* contact */
   .band { background:linear-gradient(155deg,var(--red) 0%,var(--red2) 100%); color:#fff; position:relative; overflow:hidden; } .band .kick { color:var(--gold); } .band .lead { color:rgba(255,255,255,.88); }
   .band::before { content:""; position:absolute; left:-160px; top:-200px; width:520px; height:520px; border-radius:50%; border:80px solid rgba(255,255,255,.04); }
+  .fm { position:relative; display:grid; gap:14px; background:#fff; color:var(--ink); border-radius:18px; padding:24px; margin-top:26px; max-width:860px; }
+  .fm label { display:block; font-size:14px; font-weight:700; margin-bottom:6px; } .fm input, .fm select, .fm textarea { width:100%; box-sizing:border-box; font:inherit; font-size:16px; padding:12px 14px; border:1.5px solid #d9d2c8; border-radius:10px; background:#fff; color:var(--ink); }
+  .fm input:focus, .fm select:focus, .fm textarea:focus { outline:none; border-color:var(--red); } .fm .bad { border-color:var(--red); background:#fff4f4; }
+  .fm .btn { border:0; cursor:pointer; } .fm .btn[disabled] { opacity:.6; cursor:default; } .fmMsg { margin:12px 0 0; font-weight:600; } .fmMsg.ok { color:#1d7a44; } .fmMsg.err { color:var(--red); }
+  .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  @media (min-width:760px) { .fm { grid-template-columns:1fr 1fr; padding:30px; } .fm .full { grid-column:1/-1; } }
   .ct { position:relative; display:grid; gap:16px; } .ctc { background:#fff; color:var(--ink); border-radius:18px; padding:24px; }
   .ctc small { display:block; font-size:12px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--mut); } .ctc strong { display:block; font-family:Sora,sans-serif; font-size:25px; letter-spacing:-.4px; margin:4px 0 14px; }
   .acts { display:flex; gap:10px; flex-wrap:wrap; } .acts .btn { padding:12px 18px; font-size:15px; }
@@ -133,8 +139,18 @@
 <section class="band" id="station"><div class="wrap">
   <div class="kick rv" data-t="o_k">Partenaires</div>
   <h2 class="rv" data-t="o_h2">Vous voulez ouvrir une station de propane ?</h2>
-  <p class="lead rv" data-t="o_l">Vous avez un commerce, un terrain ou un projet de station dans votre ville ? Parlons-en. Nous livrons le propane en vrac aux stations de remplissage.</p>
-  <div class="cta" id="ouvCta"></div>
+  <p class="lead rv" data-t="o_l">Vous avez un commerce, un terrain ou un projet de station dans votre ville ? Remplissez ce formulaire : nous vous recontactons. Nous livrons le propane en vrac aux stations de remplissage.</p>
+  <form class="fm" id="fmStation" novalidate onsubmit="envoyerDemande(event)">
+    <div class="fg"><label for="d_nom" data-t="d_nom">Nom et prénom *</label><input id="d_nom" autocomplete="name" maxlength="80" required></div>
+    <div class="fg"><label for="d_tel" data-t="d_tel">Téléphone (WhatsApp) *</label><input id="d_tel" type="tel" autocomplete="tel" maxlength="30" required placeholder="+509"></div>
+    <div class="fg"><label for="d_mail" data-t="d_mail">Courriel (facultatif)</label><input id="d_mail" type="email" autocomplete="email" maxlength="80"></div>
+    <div class="fg"><label for="d_ville" data-t="d_ville">Ville ou zone du projet *</label><input id="d_ville" maxlength="80" required></div>
+    <div class="fg"><label for="d_terrain" data-t="d_terrain">Avez-vous un terrain ou un local ?</label><select id="d_terrain"><option value="" data-t="d_choix">— choisir —</option><option value="oui" data-t="d_t_oui">Oui</option><option value="cherche" data-t="d_t_cherche">Je cherche encore</option><option value="non" data-t="d_t_non">Pas encore</option></select></div>
+    <div class="fg"><label for="d_delai" data-t="d_delai">Quand voulez-vous ouvrir ?</label><select id="d_delai"><option value="" data-t="d_choix">— choisir —</option><option value="vite" data-t="d_d_vite">Dans les 3 mois</option><option value="annee" data-t="d_d_annee">Dans l'année</option><option value="plus" data-t="d_d_plus">Plus tard / je me renseigne</option></select></div>
+    <div class="fg full"><label for="d_msg" data-t="d_msg">Parlez-nous de votre projet (facultatif)</label><textarea id="d_msg" rows="4" maxlength="1000"></textarea></div>
+    <div class="hp" aria-hidden="true"><label for="d_site">Site</label><input id="d_site" tabindex="-1" autocomplete="off"></div>
+    <div class="full"><button class="btn wa" id="d_btn" type="submit" data-t="d_btn">Envoyer ma demande</button><p class="fmMsg" id="d_rep" role="status"></p></div>
+  </form>
 </div></section>
 
 <section class="dark" id="securite"><div class="wrap">
@@ -171,7 +187,8 @@ var T = {
     a_h:'Stations de remplissage', a_p:'Venez avec votre bonbonne : elle est remplie devant vous.', a1:'Bonbonnes de barbecue (20 lb)', a2:'Bonbonnes de 100 lb', a3:'Remplissage au compteur, au gallon',
     b_h:'Livraison en vrac', b_p:'Pour les stations de remplissage, les entreprises et les gros consommateurs.', b1:'Camion-citerne chez vous', b2:'Un bon de livraison à chaque passage', b3:'Un seul interlocuteur pour vos commandes',
     z_k:'Où nous trouver', z_h2:'Présents dans plusieurs régions d\'Haïti', z_l:'Nos stations et nos camions servent déjà plusieurs villes, et nous grandissons. Dites-nous où vous êtes : nous vous indiquons la station la plus proche ou nous organisons une livraison.', z_btn:'Trouver du propane près de chez moi', z_msg:'Bonjour, je cherche du propane. Je suis à : ',
-    o_k:'Partenaires', o_h2:'Vous voulez ouvrir une station de propane ?', o_l:'Vous avez un commerce, un terrain ou un projet de station dans votre ville ? Parlons-en. Nous livrons le propane en vrac aux stations de remplissage.', o_btn:'Parler de mon projet', o_msg:'Bonjour, je voudrais parler d\'un projet de station de propane.',
+    o_k:'Partenaires', o_h2:'Vous voulez ouvrir une station de propane ?', o_l:'Vous avez un commerce, un terrain ou un projet de station dans votre ville ? Remplissez ce formulaire : nous vous recontactons. Nous livrons le propane en vrac aux stations de remplissage.',
+    d_nom:'Nom et prénom *', d_tel:'Téléphone (WhatsApp) *', d_mail:'Courriel (facultatif)', d_ville:'Ville ou zone du projet *', d_terrain:'Avez-vous un terrain ou un local ?', d_choix:'— choisir —', d_t_oui:'Oui', d_t_cherche:'Je cherche encore', d_t_non:'Pas encore', d_delai:'Quand voulez-vous ouvrir ?', d_d_vite:'Dans les 3 mois', d_d_annee:'Dans l\'année', d_d_plus:'Plus tard / je me renseigne', d_msg:'Parlez-nous de votre projet (facultatif)', d_btn:'Envoyer ma demande', d_envoi:'Envoi…', d_ok:'Merci ! Votre demande est bien reçue. Nous vous recontactons.', d_manque:'Remplissez les cases marquées *.', d_mailko:'Courriel invalide.', d_telko:'Numéro de téléphone incomplet.', d_trop:'Trop de demandes en ce moment. Réessayez dans une heure.', d_reseau:'Pas de connexion. Réessayez.',
     q_k:'Sécurité', q_h2:'Le propane en toute sécurité', q_l:'Quatre gestes simples à la maison.', tips:['Gardez toujours la bonbonne debout, dans un endroit aéré.', 'Fermez le robinet après chaque utilisation.', 'Pour chercher une fuite, utilisez de l\'eau savonneuse, jamais une flamme.', 'Si vous sentez le gaz : fermez le robinet, ouvrez portes et fenêtres, n\'allumez rien.'],
     c_k:'Contact', c_h2:'Parlons de votre propane', c_l:'Acheter du propane, commander en vrac, ouvrir une station, une réclamation : écrivez-nous ou appelez-nous.', c_tel:'Téléphone', c_mail:'Courriel', c_write:'Écrire', f_t:'Stations de remplissage et livraison de propane en vrac en Haïti.', f_c:'Propane · Haïti' },
   ht: { n1:'Sèvis', n2:'Zòn', n3:'Sekirite', n4:'Kontak', n5:'Louvri yon estasyon', staff:'Espas anplwaye', eye:'Pwopàn · Ayiti', h1:'Gaz pwopàn, <em>toupre lakay ou</em>.', hsub:'Red Rebel Distribution plen bonbòn ou nan estasyon li yo, epi li livre gaz pwopàn an gwo ak kamyon sitèn.',
@@ -180,7 +197,8 @@ var T = {
     a_h:'Estasyon ranplisaj', a_p:'Vini ak bonbòn ou : nou plen li devan ou.', a1:'Bonbòn babekyou (20 liv)', a2:'Bonbòn 100 liv', a3:'Ranplisaj sou konntè, pa galon',
     b_h:'Livrezon an gwo', b_p:'Pou estasyon ranplisaj, antrepriz ak gwo konsomatè.', b1:'Kamyon sitèn lakay ou', b2:'Yon bon livrezon chak fwa nou pase', b3:'Yon sèl moun pou tout kòmand ou yo',
     z_k:'Ki kote pou jwenn nou', z_h2:'Nou la nan plizyè rejyon ann Ayiti', z_l:'Estasyon nou yo ak kamyon nou yo deja ap sèvi plizyè vil, e n ap grandi. Di nou ki kote ou ye : n ap di ou ki estasyon ki pi pre a oswa n ap òganize yon livrezon.', z_btn:'Jwenn gaz pwopàn toupre lakay mwen', z_msg:'Bonjou, m ap chèche gaz pwopàn. Mwen nan zòn : ',
-    o_k:'Patnè', o_h2:'Ou vle louvri yon estasyon gaz pwopàn ?', o_l:'Ou gen yon biznis, yon teren oswa yon pwojè estasyon nan vil ou ? Ann pale. Nou livre gaz pwopàn an gwo bay estasyon ranplisaj yo.', o_btn:'Pale de pwojè mwen', o_msg:'Bonjou, mwen ta renmen pale de yon pwojè estasyon gaz pwopàn.',
+    o_k:'Patnè', o_h2:'Ou vle louvri yon estasyon gaz pwopàn ?', o_l:'Ou gen yon biznis, yon teren oswa yon pwojè estasyon nan vil ou ? Ranpli fòmilè sa a : n ap kontakte ou. Nou livre gaz pwopàn an gwo bay estasyon ranplisaj yo.',
+    d_nom:'Non ak siyati *', d_tel:'Telefòn (WhatsApp) *', d_mail:'Imèl (si ou genyen)', d_ville:'Vil oswa zòn pwojè a *', d_terrain:'Èske ou gen yon teren oswa yon lokal ?', d_choix:'— chwazi —', d_t_oui:'Wi', d_t_cherche:'M ap chèche toujou', d_t_non:'Poko', d_delai:'Kilè ou vle louvri ?', d_d_vite:'Nan 3 mwa', d_d_annee:'Nan ane a', d_d_plus:'Pita / m ap pran enfòmasyon', d_msg:'Pale nou de pwojè ou (si ou vle)', d_btn:'Voye demann mwen', d_envoi:'N ap voye…', d_ok:'Mèsi ! Nou resevwa demann ou. N ap kontakte ou.', d_manque:'Ranpli kaz ki gen * yo.', d_mailko:'Imèl la pa bon.', d_telko:'Nimewo telefòn nan pa konplè.', d_trop:'Gen twòp demann kounye a. Eseye ankò nan inèdtan.', d_reseau:'Pa gen koneksyon. Eseye ankò.',
     q_k:'Sekirite', q_h2:'Sèvi ak gaz pwopàn an sekirite', q_l:'Kat ti jès senp lakay ou.', tips:['Toujou kenbe bonbòn nan kanpe, yon kote ki gen bon van.', 'Fèmen wobinè a chak fwa ou fin sèvi.', 'Pou chèche yon fuit, sèvi ak dlo savon, pa janm sèvi ak flanm.', 'Si ou pran sant gaz : fèmen wobinè a, louvri pòt ak fenèt, pa limen anyen.'],
     c_k:'Kontak', c_h2:'Ann pale de gaz pwopàn ou', c_l:'Achte gaz pwopàn, kòmande an gwo, louvri yon estasyon, yon reklamasyon : ekri nou oswa rele nou.', c_tel:'Telefòn', c_mail:'Imèl', c_write:'Ekri', f_t:'Estasyon ranplisaj ak livrezon gaz pwopàn an gwo ann Ayiti.', f_c:'Pwopàn · Ayiti' },
   en: { n1:'Services', n2:'Areas', n3:'Safety', n4:'Contact', n5:'Open a station', staff:'Staff area', eye:'Propane · Haiti', h1:'Propane, <em>close to home</em>.', hsub:'Red Rebel Distribution fills your cylinders at its stations and delivers bulk propane by tanker truck.',
@@ -189,10 +207,30 @@ var T = {
     a_h:'Filling stations', a_p:'Bring your cylinder: it is filled in front of you.', a1:'Barbecue tanks (20 lb)', a2:'100 lb tanks', a3:'Filled on the meter, by the gallon',
     b_h:'Bulk delivery', b_p:'For filling stations, businesses and large users.', b1:'Tanker truck to your site', b2:'A delivery slip on every visit', b3:'One contact for all your orders',
     z_k:'Where to find us', z_h2:'Present in several regions of Haiti', z_l:'Our stations and trucks already serve several towns, and we are growing. Tell us where you are: we will point you to the nearest station or arrange a delivery.', z_btn:'Find propane near me', z_msg:'Hello, I am looking for propane. I am in: ',
-    o_k:'Partners', o_h2:'Want to open a propane station?', o_l:'Do you have a business, a piece of land or a station project in your town? Let\'s talk. We deliver bulk propane to filling stations.', o_btn:'Talk about my project', o_msg:'Hello, I would like to talk about a propane station project.',
+    o_k:'Partners', o_h2:'Want to open a propane station?', o_l:'Do you have a business, a piece of land or a station project in your town? Fill in this form and we will get back to you. We deliver bulk propane to filling stations.',
+    d_nom:'Full name *', d_tel:'Phone (WhatsApp) *', d_mail:'Email (optional)', d_ville:'Town or area of the project *', d_terrain:'Do you have land or premises?', d_choix:'— choose —', d_t_oui:'Yes', d_t_cherche:'Still looking', d_t_non:'Not yet', d_delai:'When do you want to open?', d_d_vite:'Within 3 months', d_d_annee:'Within the year', d_d_plus:'Later / just looking', d_msg:'Tell us about your project (optional)', d_btn:'Send my request', d_envoi:'Sending…', d_ok:'Thank you! Your request has been received. We will get back to you.', d_manque:'Fill in the boxes marked *.', d_mailko:'Invalid email.', d_telko:'Incomplete phone number.', d_trop:'Too many requests right now. Try again in an hour.', d_reseau:'No connection. Try again.',
     q_k:'Safety', q_h2:'Using propane safely', q_l:'Four simple habits at home.', tips:['Always keep the cylinder upright, in a ventilated place.', 'Close the valve after every use.', 'To look for a leak, use soapy water, never a flame.', 'If you smell gas: close the valve, open doors and windows, and light nothing.'],
     c_k:'Contact', c_h2:'Let\'s talk about your propane', c_l:'Buying propane, a bulk order, opening a station, a complaint: write or call us.', c_tel:'Phone', c_mail:'Email', c_write:'Write', f_t:'Propane filling stations and bulk delivery in Haiti.', f_c:'Propane · Haiti' }
 };
+var API_DEMANDES = 'https://script.google.com/macros/s/AKfycbzoU3mNR2w0l9VgB9qCRVARPc8DivIqbNUhisGzo9SnOpXW93_nCEitGHewdgwikQb6/exec';   // serveur de la direction (formulaire « ouvrir une station »)
+function envoyerDemande(ev) {
+  ev.preventDefault();
+  var t = T[document.documentElement.lang] || T.fr, g = function (id) { return document.getElementById(id); }, rep = g('d_rep'), b = g('d_btn');
+  var v = { nom: g('d_nom').value.trim(), telephone: g('d_tel').value.trim(), email: g('d_mail').value.trim(), ville: g('d_ville').value.trim(), terrain: g('d_terrain').value, delai: g('d_delai').value, message: g('d_msg').value.trim(), site: g('d_site').value, langue: document.documentElement.lang };
+  var manque = [['d_nom', v.nom.length < 2], ['d_tel', v.telephone.replace(/[^0-9]/g, '').length < 8], ['d_ville', v.ville.length < 2], ['d_mail', !!v.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)]];
+  manque.forEach(function (m) { g(m[0]).classList.toggle('bad', m[1]); });
+  var err = manque.filter(function (m) { return m[1]; });
+  if (err.length) { rep.className = 'fmMsg err'; rep.textContent = err[0][0] === 'd_mail' && err.length === 1 ? t.d_mailko : err[0][0] === 'd_tel' && err.length === 1 && v.telephone ? t.d_telko : t.d_manque; g(err[0][0]).focus(); return; }
+  b.disabled = true; b.textContent = t.d_envoi; rep.className = 'fmMsg'; rep.textContent = '';
+  fetch(API_DEMANDES, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'demandeStation', payload: v }) })
+    .then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.ok) { g('fmStation').reset(); rep.className = 'fmMsg ok'; rep.textContent = t.d_ok; return; }
+      var c = d && d.erreur; rep.className = 'fmMsg err';
+      rep.textContent = c === 'trop' ? t.d_trop : c === 'email' ? t.d_mailko : c === 'telephone' ? t.d_telko : t.d_manque;
+      if (g('d_' + ({ nom: 'nom', telephone: 'tel', ville: 'ville', email: 'mail' }[c] || ''))) g('d_' + ({ nom: 'nom', telephone: 'tel', ville: 'ville', email: 'mail' }[c])).classList.add('bad');
+    }).catch(function () { rep.className = 'fmMsg err'; rep.textContent = t.d_reseau; })
+    .then(function () { b.disabled = false; b.textContent = t.d_btn; });
+}
 function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function lang(l) {
   if (!T[l]) l = 'fr'; var t = T[l];
@@ -202,7 +240,6 @@ function lang(l) {
   document.getElementById('heroCta').innerHTML = (wa ? '<a class="btn wa" href="' + wa + '">' + IWA + t.wa + '</a>' : '') + (tel ? '<a class="btn line" href="tel:+' + num + '">' + ITEL + t.call + '</a>' : '') + '<a class="btn line" href="#zones">' + t.find + '</a>';
   var fab = document.getElementById('fab'); fab.innerHTML = IWA; fab.href = wa || '#contact'; fab.style.display = wa ? '' : 'none';
   document.getElementById('zCta').innerHTML = (wa ? '<a class="btn wa" href="' + wa + '?text=' + encodeURIComponent(t.z_msg) + '">' + IWA + t.z_btn + '</a>' : '') + (tel ? '<a class="btn line" href="tel:+' + num + '">' + ITEL + t.call + '</a>' : '');
-  document.getElementById('ouvCta').innerHTML = (wa ? '<a class="btn wa" href="' + wa + '?text=' + encodeURIComponent(t.o_msg) + '">' + IWA + t.o_btn + '</a>' : '') + (tel ? '<a class="btn line" href="tel:+' + num + '">' + ITEL + t.call + '</a>' : '');
   document.getElementById('tips').innerHTML = t.tips.map(function (x, i) { return '<div class="tip rv in"><div class="num">' + (i + 1) + '</div><p>' + x + '</p></div>'; }).join('');
   var c = [];
   (CONTACT.tels || []).forEach(function (n) { var d = n.replace(/[^0-9]/g, '');
