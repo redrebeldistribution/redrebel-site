@@ -108,7 +108,7 @@
 /* Zones seulement, pas d'adresses : la direction préfère que le client nous contacte (26/11/2026). */
 var STATIONS = [{ fr: 'Port-au-Prince', ht: 'Pòtoprens', en: 'Port-au-Prince' }, { fr: 'Nord d\'Haïti', ht: 'Nò Ayiti', en: 'Northern Haiti' }, { fr: 'Sud d\'Haïti', ht: 'Sid Ayiti', en: 'Southern Haiti' }];
 var HEURES = { fr: '', ht: '', en: '' };
-var CONTACT = { tel: '', whatsapp: '', mail: '' };
+var CONTACT = { tels: ['+509 4187 8810', '+509 4187 8805'], whatsapp: '', mail: '' };   // numéros donnés par la direction le 26/11/2026
 var T = {
   fr: { staff:'Espace employés', h1:'Le propane, <em>près de chez vous</em>.', hsub:'Red Rebel Distribution remplit vos bonbonnes dans ses stations et livre le propane en vrac par camion-citerne, en Haïti.', cta1:'Trouver une station', cta2:'Commander en vrac',
     st_h:'Nos stations', st_p:'Nous servons Port-au-Prince, le Nord et le Sud d\'Haïti. Venez avec votre bonbonne : elle est remplie devant vous, au compteur.', st_ask:'Contactez-nous pour connaître la station la plus proche de chez vous.', st_addr:'Adresse :', st_hours:'Heures d\'ouverture :', todo:'à compléter',
@@ -137,7 +137,7 @@ function lang(l) {
   document.getElementById('stGrid').innerHTML = STATIONS.map(function (s) { return '<a class="card" style="text-decoration:none;display:block" href="#contact"><h3>' + esc(s[l] || s.fr) + '</h3><p>' + T[l].st_ask + '</p></a>'; }).join('');
   var h = HEURES[l] || HEURES.fr; document.getElementById('hrs').style.display = h ? '' : 'none'; document.getElementById('hrs').innerHTML = h ? T[l].st_hours + ' <b>' + esc(h) + '</b>' : '';
   var c = [];
-  if (CONTACT.tel) c.push('<a class="card" style="text-decoration:none" href="tel:' + esc(CONTACT.tel.replace(/[^+0-9]/g, '')) + '"><b>' + T[l].c_tel + '</b><span>' + esc(CONTACT.tel) + '</span></a>');
+  (CONTACT.tels || []).forEach(function (t) { c.push('<a class="card" style="text-decoration:none" href="tel:' + esc(t.replace(/[^+0-9]/g, '')) + '"><b>' + T[l].c_tel + '</b><span>' + esc(t) + '</span></a>'); });
   if (CONTACT.whatsapp) c.push('<a class="card" style="text-decoration:none" href="https://wa.me/' + esc(CONTACT.whatsapp.replace(/[^0-9]/g, '')) + '"><b>WhatsApp</b><span>' + esc(CONTACT.whatsapp) + '</span></a>');
   if (CONTACT.mail) c.push('<a class="card" style="text-decoration:none" href="mailto:' + esc(CONTACT.mail) + '"><b>' + T[l].c_mail + '</b><span style="font-size:16px">' + esc(CONTACT.mail) + '</span></a>');
   document.getElementById('ctGrid').innerHTML = c.length ? c.join('') : '<div class="card" style="grid-column:1/-1"><span style="font-size:17px;font-weight:600">' + T[l].c_none + '</span></div>';
