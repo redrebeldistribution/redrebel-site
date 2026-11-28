@@ -101,7 +101,7 @@
 <body>
 <header id="hd"><div class="wrap bar">
   <a class="brand" href="#top"><img src="flamme.webp" alt="" width="40" height="40"><span><b>Red</b>Rebel</span></a>
-  <nav><a href="#services" data-t="n1">Services</a><a href="#zones" data-t="n2">Zones</a><a href="#station" data-t="n5">Ouvrir une station</a><a href="#honneur" data-t="n6" class="navHon" hidden>À l'honneur</a><a href="#securite" data-t="n3">Sécurité</a><a href="#contact" data-t="n4">Contact</a></nav>
+  <nav><a href="#services" data-t="n1">Services</a><a href="#zones" data-t="n2">Zones</a><a href="#station" data-t="n5">Ouvrir une station</a><a href="#honneur" data-t="n6" class="navHon">À l'honneur</a><a href="#securite" data-t="n3">Sécurité</a><a href="#contact" data-t="n4">Contact</a></nav>
   <div class="sp"></div>
   <div class="lang" role="group" aria-label="Langue"><button data-l="fr" class="on">FR</button><button data-l="ht">KR</button><button data-l="en">EN</button></div>
 </div></header>
@@ -160,7 +160,7 @@
   </form>
 </div></section>
 
-<section id="honneur" hidden><div class="wrap">
+<section id="honneur"><div class="wrap">
   <div class="kick rv" data-t="h_k">À l'honneur</div>
   <h2 class="rv" data-t="h_h2">Ceux qui font Red Rebel</h2>
   <p class="lead rv" data-t="h_l">Chaque mois, nous saluons l'équipe qui a le mieux servi nos clients et l'employé(e) choisi(e) par ses collègues. Merci à toutes nos équipes.</p>
@@ -196,7 +196,7 @@ var ITEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 var IPIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.500A7 7 0 0 0 5 9.500C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 var T = {
   fr: { n1:'Services', n2:'Zones', n3:'Sécurité', n4:'Contact', n5:'Ouvrir une station', n6:'À l\'honneur', staff:'Espace employés', eye:'Propane · Haïti',
-    h_k:'À l\'honneur', h_h2:'Ceux qui font Red Rebel', h_l:'Chaque mois, nous saluons l\'équipe qui a le mieux servi nos clients et l\'employé(e) choisi(e) par ses collègues. Merci à toutes nos équipes.', h_eq:'Équipe du mois', h_em:'Employé(e) du mois', h_mois:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'], h1:'Le propane, <em>près de chez vous</em>.', hsub:'Red Rebel Distribution remplit vos bonbonnes dans ses stations et livre le propane en vrac par camion-citerne.',
+    h_k:'À l\'honneur', h_h2:'Ceux qui font Red Rebel', h_l:'Chaque mois, nous saluons l\'équipe qui a le mieux servi nos clients et l\'employé(e) choisi(e) par ses collègues. Merci à toutes nos équipes.', h_eq:'Équipe du mois', h_em:'Employé(e) du mois', h_eq_v:'La station qui a le mieux servi ses clients ce mois-ci, d\'après le RRD Challenge.', h_em_v:'Choisi(e) par ses collègues, qui votent chaque mois.', h_v:'Annoncé chaque mois', h_mois:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'], h1:'Le propane, <em>près de chez vous</em>.', hsub:'Red Rebel Distribution remplit vos bonbonnes dans ses stations et livre le propane en vrac par camion-citerne.',
     wa:'Écrire sur WhatsApp', call:'Appeler', find:'Nos zones', p1:'Stations de remplissage', p1s:'Dans plusieurs régions d\'Haïti', p2:'Livraison en vrac', p2s:'Par camion-citerne, au gallon', p3:'Rempli au compteur', p3s:'Devant vous, à chaque fois',
     s_k:'Nos services', s_h2:'Du propane pour la maison et pour l\'entreprise', s_l:'Que vous veniez avec une bonbonne ou que vous attendiez le camion, vous payez ce que le compteur indique.',
     a_h:'Stations de remplissage', a_p:'Venez avec votre bonbonne : elle est remplie devant vous.', a1:'Bonbonnes de barbecue (20 lb)', a2:'Bonbonnes de 100 lb', a3:'Remplissage au compteur, au gallon',
@@ -217,7 +217,7 @@ var T = {
     q_k:'Sekirite', q_h2:'Sèvi ak gaz pwopàn an sekirite', q_l:'Kat ti jès senp lakay ou.', tips:['Toujou kenbe bonbòn nan kanpe, yon kote ki gen bon van.', 'Fèmen wobinè a chak fwa ou fin sèvi.', 'Pou chèche yon fuit, sèvi ak dlo savon, pa janm sèvi ak flanm.', 'Si ou pran sant gaz : fèmen wobinè a, louvri pòt ak fenèt, pa limen anyen.'],
     c_k:'Kontak', c_h2:'Ann pale de gaz pwopàn ou', c_l:'Achte gaz pwopàn, kòmande an gwo, louvri yon estasyon, yon reklamasyon : ekri nou oswa rele nou.', c_tel:'Telefòn', c_mail:'Imèl', c_write:'Ekri', f_t:'Estasyon ranplisaj ak livrezon gaz pwopàn an gwo ann Ayiti.', f_c:'Pwopàn · Ayiti' },
   en: { n1:'Services', n2:'Areas', n3:'Safety', n4:'Contact', n5:'Open a station', n6:'Our people', staff:'Staff area',
-    h_k:'Our people', h_h2:'The people behind Red Rebel', h_l:'Every month we celebrate the team that served our customers best and the employee chosen by their coworkers. Thank you to all our teams.', h_eq:'Team of the month', h_em:'Employee of the month', h_mois:['January','February','March','April','May','June','July','August','September','October','November','December'], eye:'Propane · Haiti', h1:'Propane, <em>close to home</em>.', hsub:'Red Rebel Distribution fills your cylinders at its stations and delivers bulk propane by tanker truck.',
+    h_k:'Our people', h_h2:'The people behind Red Rebel', h_l:'Every month we celebrate the team that served our customers best and the employee chosen by their coworkers. Thank you to all our teams.', h_eq:'Team of the month', h_em:'Employee of the month', h_eq_v:'The station that served its customers best this month, according to the RRD Challenge.', h_em_v:'Chosen by their coworkers, who vote every month.', h_v:'Announced every month', h_mois:['January','February','March','April','May','June','July','August','September','October','November','December'], eye:'Propane · Haiti', h1:'Propane, <em>close to home</em>.', hsub:'Red Rebel Distribution fills your cylinders at its stations and delivers bulk propane by tanker truck.',
     wa:'Message us on WhatsApp', call:'Call', find:'Our areas', p1:'Filling stations', p1s:'In several regions of Haiti', p2:'Bulk delivery', p2s:'By tanker truck, by the gallon', p3:'Filled on the meter', p3s:'In front of you, every time',
     s_k:'Our services', s_h2:'Propane for homes and for businesses', s_l:'Whether you bring a cylinder or wait for the truck, you pay what the meter shows.',
     a_h:'Filling stations', a_p:'Bring your cylinder: it is filled in front of you.', a1:'Barbecue tanks (20 lb)', a2:'100 lb tanks', a3:'Filled on the meter, by the gallon',
@@ -271,8 +271,13 @@ var HON = null;
 function honAfficher() {
   var sec = document.getElementById('honneur'), nav = document.querySelectorAll('.navHon');
   var l = (HON && HON.liste) || [], t = T[document.documentElement.lang] || T.fr, tx = function (k) { return t[k] !== undefined ? t[k] : T.fr[k]; };
-  sec.hidden = !l.length; nav.forEach(function (a) { a.hidden = !l.length; });
-  if (!l.length) return;
+  if (!l.length) {   // pas encore de gagnant : la page explique comment ils sont choisis
+    document.getElementById('honGrid').innerHTML = [['h_eq', 'h_eq_v'], ['h_em', 'h_em_v']].map(function (k) {
+      return '<div class="honc"><div class="ph np"><img class="fl" src="flamme.webp" alt=""></div><div class="bd"><span class="tg">' + esc(tx(k[0])) + '</span>' +
+        '<p class="pq" style="font-style:normal">' + esc(tx(k[1])) + '</p><div class="st" style="margin-top:8px">' + esc(tx('h_v')) + '</div></div></div>';
+    }).join('');
+    return;
+  }
   document.getElementById('honGrid').innerHTML = l.map(function (x) {
     var m = String(x.mois || ''), mois = (tx('h_mois')[+m.slice(5, 7) - 1] || '') + ' ' + m.slice(0, 4);
     var ok = /^https:\/\/drive\.google\.com\/thumbnail\?id=[\w-]+&sz=w800$/.test(x.photo || '');
