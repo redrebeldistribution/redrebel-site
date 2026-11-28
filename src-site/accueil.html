@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{HEAD}}
+<link rel="icon" href="/icon.png">
+<meta name="theme-color" content="#C21C34">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --red:#C21C34; --red2:#8E1325; --gold:#E3BC1C; --gold2:#D49A15; --ink:#17110F; --ink2:#2a211e; --mut:#6f6562; --bg:#FBF7F2; --line:#ece2d6; --wa:#1FAA59; }
+  * { box-sizing:border-box; } html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body { margin:0; font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; font-size:17px; }
+  h1,h2,h3,.brand,.btn,.eyebrow,.num { font-family:Sora,Inter,system-ui,sans-serif; }
+  a { color:inherit; text-decoration:none; } svg { display:block; }
+  .wrap { max-width:1120px; margin:0 auto; padding-left:22px; padding-right:22px; }
+  /* barre du haut */
+  header { position:fixed; left:0; right:0; top:0; z-index:20; transition:background .25s, box-shadow .25s; }
+  header.solid { background:rgba(142,19,37,.96); box-shadow:0 6px 24px rgba(0,0,0,.22); backdrop-filter:blur(8px); }
+  .bar { display:flex; align-items:center; gap:14px; height:68px; color:#fff; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:20px; letter-spacing:-.2px; }
+  .brand img { width:40px; height:40px; border-radius:50%; background:#fff; } .brand b { color:var(--gold); font-weight:800; }
+  nav { display:none; gap:26px; margin-left:26px; font-weight:600; font-size:15px; } nav a { opacity:.9; } nav a:hover { opacity:1; color:var(--gold); }
+  .sp { flex:1; }
+  .lang { display:flex; border:1px solid rgba(255,255,255,.4); border-radius:999px; overflow:hidden; }
+  .lang a, .lang button { background:none; border:0; color:#fff; font:inherit; font-size:12.5px; font-weight:700; padding:6px 10px; cursor:pointer; letter-spacing:.4px; }
+  .lang a.on, .lang button.on { background:#fff; color:var(--red); }
+  /* ouverture */
+  .hero { position:relative; overflow:hidden; color:#fff; background:radial-gradient(1200px 600px at 85% -10%, #e2364f 0%, rgba(226,54,79,0) 60%), linear-gradient(155deg,var(--red) 0%,var(--red2) 78%); padding:124px 0 92px; }
+  .hero::before { content:""; position:absolute; right:-140px; bottom:-220px; width:640px; height:640px; border-radius:50%; border:90px solid rgba(255,255,255,.045); }
+  .hero::after { content:""; position:absolute; left:0; right:0; bottom:0; height:6px; background:linear-gradient(90deg,var(--gold2),var(--gold)); }
+  .heroIn { position:relative; display:grid; gap:44px; align-items:center; }
+  .eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--gold); margin-bottom:18px; }
+  .eyebrow::before { content:""; width:34px; height:2px; background:var(--gold); }
+  h1 { font-size:clamp(38px,6.6vw,68px); line-height:1.04; margin:0 0 20px; letter-spacing:-1.6px; font-weight:800; } h1 em { font-style:normal; color:var(--gold); }
+  .hero p.sub { font-size:clamp(17px,2.1vw,20px); margin:0 0 30px; max-width:33em; color:rgba(255,255,255,.9); }
+  .cta { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:16px; padding:15px 22px; border-radius:12px; transition:transform .15s, box-shadow .15s; white-space:nowrap; }
+  .btn:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.22); } .btn svg { width:20px; height:20px; }
+  .btn.gold { background:linear-gradient(90deg,var(--gold2),var(--gold)); color:#2a1d00; } .btn.wa { background:var(--wa); color:#fff; } .btn.red { background:var(--red); color:#fff; } .btn.line { border:1.5px solid rgba(255,255,255,.55); color:#fff; } .btn.dark { background:var(--ink); color:#fff; } .btn.red { background:var(--red); color:#fff; }
+  .seal { justify-self:center; position:relative; width:min(210px,52vw); aspect-ratio:1; margin-top:6px; }
+  .seal::before { content:""; position:absolute; inset:-16px; border-radius:50%; border:2px dashed rgba(227,188,28,.55); animation:spin 60s linear infinite; }
+  .seal img { width:100%; height:100%; border-radius:50%; background:#fff; box-shadow:0 30px 70px rgba(0,0,0,.35), 0 0 0 10px rgba(255,255,255,.08); }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  /* bandeau des trois points */
+  .strip { background:#fff; border-bottom:1px solid var(--line); }
+  .stripIn { display:grid; gap:0; }
+  .pt { display:flex; gap:14px; align-items:center; padding:20px 0; border-top:1px solid var(--line); } .pt:first-child { border-top:0; }
+  .ic { flex:none; width:46px; height:46px; border-radius:12px; display:grid; place-items:center; background:#fbeaec; color:var(--red); } .ic svg { width:24px; height:24px; }
+  .pt b { display:block; font-size:16px; } .pt span { color:var(--mut); font-size:14.5px; }
+  section { padding:84px 0; }
+  .kick { font-family:Sora,sans-serif; font-size:12.5px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--red); margin-bottom:10px; }
+  h2 { font-size:clamp(28px,4.4vw,42px); line-height:1.12; margin:0 0 14px; letter-spacing:-.8px; font-weight:800; }
+  .lead { color:var(--mut); margin:0 0 36px; max-width:38em; font-size:18px; }
+  .cards { display:grid; gap:18px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:28px; transition:transform .2s, box-shadow .2s, border-color .2s; }
+  a.card:hover, .card.hov:hover { transform:translateY(-4px); box-shadow:0 18px 40px rgba(23,17,15,.10); border-color:#e2d3c2; }
+  .cards.c2 .card > .ic { width:58px; height:58px; border-radius:15px; } .cards.c2 .card > .ic svg { width:30px; height:30px; }
+  .card h3 { margin:16px 0 8px; font-size:21px; letter-spacing:-.3px; } .card p { margin:0; color:var(--mut); }
+  .card ul { list-style:none; padding:0; margin:16px 0 0; display:grid; gap:9px; } .card li { position:relative; padding-left:28px; font-size:15.5px; }
+  .card li::before { content:""; position:absolute; left:0; top:7px; width:16px; height:9px; border-left:2.5px solid var(--red); border-bottom:2.5px solid var(--red); transform:rotate(-45deg) scale(.8); transform-origin:left; }
+  .zone { display:flex; align-items:center; gap:14px; padding:22px 24px; } .zone h3 { margin:0; font-size:19px; } .zone p { font-size:14.5px; } .zone .go { margin-left:auto; color:var(--red); font-weight:800; font-size:22px; }
+  /* sécurité */
+  .dark { background:var(--ink); color:#fff; } .dark .kick { color:var(--gold); } .dark .lead { color:#b9aeaa; }
+  .tips { display:grid; gap:14px; } .tip { display:flex; gap:16px; align-items:flex-start; background:var(--ink2); border:1px solid #3a2f2b; border-radius:16px; padding:20px 22px; }
+  .num { flex:none; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; font-weight:800; color:#2a1d00; background:linear-gradient(135deg,var(--gold2),var(--gold)); } .tip p { margin:5px 0 0; color:#e9e1dd; }
+  /* contact */
+  .band { background:linear-gradient(155deg,var(--red) 0%,var(--red2) 100%); color:#fff; position:relative; overflow:hidden; } .band .kick { color:var(--gold); } .band .lead { color:rgba(255,255,255,.88); }
+  .band::before { content:""; position:absolute; left:-160px; top:-200px; width:520px; height:520px; border-radius:50%; border:80px solid rgba(255,255,255,.04); }
+  .fm { position:relative; display:grid; gap:14px; background:#fff; color:var(--ink); border-radius:18px; padding:24px; margin-top:26px; max-width:860px; }
+  .fm label { display:block; font-size:14px; font-weight:700; margin-bottom:6px; } .fm input, .fm select, .fm textarea { width:100%; box-sizing:border-box; font:inherit; font-size:16px; padding:12px 14px; border:1.5px solid #d9d2c8; border-radius:10px; background:#fff; color:var(--ink); }
+  .fm input:focus, .fm select:focus, .fm textarea:focus { outline:none; border-color:var(--red); } .fm .bad { border-color:var(--red); background:#fff4f4; }
+  .hon { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; margin-top:26px; }
+  .honc { background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:0 10px 30px rgba(40,20,10,.06); }
+  .honc .ph { aspect-ratio:4/3; background:linear-gradient(155deg,var(--red) 0%,var(--red2) 100%); display:grid; place-items:center; }
+  .honc .ph.np { aspect-ratio:auto; height:130px; } .honc .ph.np .fl { width:72px; height:72px; }
+  .honc .ph img { width:100%; height:100%; object-fit:cover; display:block; } .honc .ph .fl { width:96px; height:96px; opacity:.95; }
+  .honc .bd { padding:18px 20px 22px; } .honc .tg { display:inline-block; font-size:12px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; color:#2a1d00; background:linear-gradient(90deg,var(--gold2),var(--gold)); border-radius:99px; padding:4px 12px; }
+  .honc h3 { margin:12px 0 4px; font-size:22px; } .honc .st { color:var(--mut); font-weight:600; font-size:14.5px; } .honc .pq { margin:10px 0 0; font-style:italic; color:var(--ink2); }
+  .fm .btn { border:0; cursor:pointer; } .fm .btn[disabled] { opacity:.6; cursor:default; } .fmMsg { margin:12px 0 0; font-weight:600; } .fmMsg.ok { color:#1d7a44; } .fmMsg.err { color:var(--red); }
+  .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  @media (min-width:760px) { .fm { grid-template-columns:1fr 1fr; padding:30px; } .fm .full { grid-column:1/-1; } }
+  .ct { position:relative; display:grid; gap:16px; } .ctc { background:#fff; color:var(--ink); border-radius:18px; padding:24px; }
+  .ctc small { display:block; font-size:12px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--mut); } .ctc strong { display:block; font-family:Sora,sans-serif; font-size:25px; letter-spacing:-.4px; margin:4px 0 14px; }
+  .acts { display:flex; gap:10px; flex-wrap:wrap; } .acts .btn { padding:12px 18px; font-size:15px; }
+  footer { background:#0f0b0a; color:#b9aeaa; padding:44px 0 34px; font-size:14.5px; }
+  .foot { display:grid; gap:22px; } .foot .brand { color:#fff; } footer a:hover { color:#fff; } .fl { display:flex; flex-wrap:wrap; gap:8px 22px; }
+  .legal { border-top:1px solid #2a211e; margin-top:26px; padding-top:18px; display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:space-between; font-size:13.5px; }
+  .fab { position:fixed; right:16px; bottom:16px; z-index:30; width:58px; height:58px; border-radius:50%; background:var(--wa); color:#fff; display:grid; place-items:center; box-shadow:0 12px 28px rgba(0,0,0,.3); } .fab svg { width:30px; height:30px; }
+  .rv { opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; } .rv.in { opacity:1; transform:none; }
+  @media (prefers-reduced-motion:reduce) { .rv { opacity:1; transform:none; transition:none; } .seal::before { animation:none; } html { scroll-behavior:auto; } }
+  @media (min-width:760px) { .stripIn { grid-template-columns:repeat(3,1fr); gap:28px; } .pt { border-top:0; padding:26px 0; } .cards.c2 { grid-template-columns:1fr 1fr; } .cards.c3 { grid-template-columns:repeat(3,1fr); } .tips { grid-template-columns:1fr 1fr; } .ct { grid-template-columns:1fr 1fr; } .foot { grid-template-columns:1.2fr 1fr; align-items:start; } }
+  @media (min-width:900px) { nav { display:flex; } .heroIn { grid-template-columns:1.2fr .8fr; } .hero { padding:150px 0 120px; } .seal { width:300px; margin-top:0; } }
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap bar">
+  <a class="brand" href="#top"><img src="/flamme.webp" alt="" width="40" height="40"><span><b>Red</b>Rebel</span></a>
+  <nav><a href="#services" data-t="n1">Services</a><a href="#zones" data-t="n2">Zones</a><a href="#vrac" data-t="n7">Livraison en vrac</a><a href="#station" data-t="n5">Ouvrir une station</a><a href="#honneur" data-t="n6" class="navHon">À l'honneur</a><a href="#securite" data-t="n3">Sécurité</a><a href="#contact" data-t="n4">Contact</a></nav>
+  <div class="sp"></div>
+  <div class="lang" role="group" aria-label="Langue"><a data-l="fr" href="/" hreflang="fr">FR</a><a data-l="ht" href="/ht/" hreflang="ht">KR</a><a data-l="en" href="/en/" hreflang="en">EN</a></div>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap heroIn">
+  <div>
+    <div class="eyebrow" data-t="eye">Propane · Haïti</div>
+    <h1 data-t="h1">Le propane, <em>près de chez vous</em>.</h1>
+    <p class="sub" data-t="hsub">Red Rebel Distribution remplit vos bonbonnes dans ses stations et livre le propane en vrac par camion-citerne.</p>
+    <div class="cta" id="heroCta"></div>
+  </div>
+  <div class="seal"><img src="/flamme.webp" alt="Red Rebel Distribution" width="360" height="360"></div>
+</div></div>
+
+<div class="strip"><div class="wrap stripIn">
+  <div class="pt"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><b data-t="p1">Stations de remplissage</b><span data-t="p1s">Dans plusieurs régions d'Haïti</span></div></div>
+  <div class="pt"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg></div><div><b data-t="p2">Livraison en vrac</b><span data-t="p2s">Par camion-citerne, au gallon</span></div></div>
+  <div class="pt"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div><b data-t="p3">Rempli au compteur</b><span data-t="p3s">Devant vous, à chaque fois</span></div></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <div class="kick rv" data-t="s_k">Nos services</div>
+  <h2 class="rv" data-t="s_h2">Du propane pour la maison et pour l'entreprise</h2>
+  <p class="lead rv" data-t="s_l">Que vous veniez avec une bonbonne ou que vous attendiez le camion, vous payez ce que le compteur indique.</p>
+  <div class="cards c2">
+    <div class="card hov rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="14" rx="4"/><path d="M9.5 7V5h5v2M12 5V3"/></svg></div>
+      <h3 data-t="a_h">Stations de remplissage</h3><p data-t="a_p">Venez avec votre bonbonne : elle est remplie devant vous.</p>
+      <ul><li data-t="a1">Bonbonnes de barbecue (20 lb)</li><li data-t="a2">Bonbonnes de 100 lb</li><li data-t="a3">Remplissage au compteur, au gallon</li></ul></div>
+    <div class="card hov rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg></div>
+      <h3 data-t="b_h">Livraison en vrac</h3><p data-t="b_p">Pour les stations de remplissage, les entreprises et les gros consommateurs.</p>
+      <ul><li data-t="b1">Camion-citerne chez vous</li><li data-t="b2">Un bon de livraison à chaque passage</li><li data-t="b3">Un seul interlocuteur pour vos commandes</li></ul></div>
+  </div>
+</div></section>
+
+<section id="zones" style="padding-top:0"><div class="wrap">
+  <div class="kick rv" data-t="z_k">Où nous trouver</div>
+  <h2 class="rv" data-t="z_h2">Présents dans plusieurs régions d'Haïti</h2>
+  <p class="lead rv" data-t="z_l">Nos stations et nos camions servent déjà plusieurs villes, et nous grandissons. Dites-nous où vous êtes : nous vous indiquons la station la plus proche ou nous organisons une livraison.</p>
+  <div class="cta" id="zCta"></div>
+</div></section>
+
+<section id="vrac" style="padding-top:0"><div class="wrap">
+  <div class="kick rv" data-t="v_k">Livraison en vrac</div>
+  <h2 class="rv" data-t="v_h2">Commandez du propane en vrac</h2>
+  <p class="lead rv" data-t="v_l">Restaurant, commerce, usine, école, hôpital ou station de remplissage : dites-nous ce dont vous avez besoin, nous vous rappelons avec une proposition. Le camion-citerne livre chez vous, au gallon, avec un bon de livraison à chaque passage.</p>
+  <form class="fm" id="fmVrac" novalidate onsubmit="envoyerVrac(event)" style="border:1px solid var(--line)">
+    <div class="fg"><label for="v_nom" data-t="v_nom">Nom et prénom *</label><input id="v_nom" autocomplete="name" maxlength="80" required></div>
+    <div class="fg"><label for="v_ent" data-t="v_ent">Entreprise (facultatif)</label><input id="v_ent" autocomplete="organization" maxlength="80"></div>
+    <div class="fg"><label for="v_tel" data-t="d_tel">Téléphone (WhatsApp) *</label><input id="v_tel" type="tel" autocomplete="tel" maxlength="30" required placeholder="+509"></div>
+    <div class="fg"><label for="v_mail" data-t="v_mail">Courriel (facultatif)</label><input id="v_mail" type="email" autocomplete="email" maxlength="80"></div>
+    <div class="fg"><label for="v_zone" data-t="v_zone">Ville ou zone de livraison *</label><input id="v_zone" maxlength="80" required></div>
+    <div class="fg"><label for="v_genre" data-t="v_genre">Vous êtes *</label><select id="v_genre"><option value="" data-t="d_choix">— choisir —</option><option value="commerce" data-t="v_g1">Commerce, restaurant</option><option value="industrie" data-t="v_g2">Industrie, usine</option><option value="station" data-t="v_g3">Station de remplissage</option><option value="institution" data-t="v_g4">École, hôpital, institution</option><option value="maison" data-t="v_g5">Maison, résidence</option><option value="autre" data-t="v_g6">Autre</option></select></div>
+    <div class="fg"><label for="v_gal" data-t="v_gal">Quantité estimée (gallons)</label><input id="v_gal" inputmode="numeric" maxlength="12"></div>
+    <div class="fg"><label for="v_freq" data-t="v_freq">Fréquence</label><select id="v_freq"><option value="" data-t="d_choix">— choisir —</option><option value="une" data-t="v_f1">Une seule fois</option><option value="semaine" data-t="v_f2">Chaque semaine</option><option value="mois" data-t="v_f3">Chaque mois</option><option value="besoin" data-t="v_f4">Selon le besoin</option></select></div>
+    <div class="fg full"><label for="v_msg" data-t="v_msg">Message (facultatif)</label><textarea id="v_msg" rows="3" maxlength="1000"></textarea></div>
+    <div class="hp" aria-hidden="true"><label for="v_site">Site</label><input id="v_site" tabindex="-1" autocomplete="off"></div>
+    <div class="full"><div class="acts"><button class="btn red" id="v_btn" type="submit" data-t="v_btn" style="border:0;cursor:pointer">Demander une livraison</button><span id="vWa"></span></div><p class="fmMsg" id="v_rep" role="status"></p></div>
+  </form>
+</div></section>
+
+<section class="band" id="station"><div class="wrap">
+  <div class="kick rv" data-t="o_k">Partenaires</div>
+  <h2 class="rv" data-t="o_h2">Vous voulez ouvrir une station de propane ?</h2>
+  <p class="lead rv" data-t="o_l">Vous avez un commerce, un terrain ou un projet de station dans votre ville ? Remplissez ce formulaire : nous vous recontactons. Nous livrons le propane en vrac aux stations de remplissage.</p>
+  <form class="fm" id="fmStation" novalidate onsubmit="envoyerDemande(event)">
+    <div class="fg"><label for="d_nom" data-t="d_nom">Nom et prénom *</label><input id="d_nom" autocomplete="name" maxlength="80" required></div>
+    <div class="fg"><label for="d_tel" data-t="d_tel">Téléphone (WhatsApp) *</label><input id="d_tel" type="tel" autocomplete="tel" maxlength="30" required placeholder="+509"></div>
+    <div class="fg"><label for="d_mail" data-t="d_mail">Courriel *</label><input id="d_mail" type="email" autocomplete="email" maxlength="80" required></div>
+    <div class="fg"><label for="d_ville" data-t="d_ville">Ville ou zone du projet *</label><input id="d_ville" maxlength="80" required></div>
+    <div class="fg"><label for="d_terrain" data-t="d_terrain">Avez-vous un terrain ou un local ?</label><select id="d_terrain"><option value="" data-t="d_choix">— choisir —</option><option value="oui" data-t="d_t_oui">Oui</option><option value="cherche" data-t="d_t_cherche">Je cherche encore</option><option value="non" data-t="d_t_non">Pas encore</option></select></div>
+    <div class="fg"><label for="d_delai" data-t="d_delai">Quand voulez-vous ouvrir ?</label><select id="d_delai"><option value="" data-t="d_choix">— choisir —</option><option value="vite" data-t="d_d_vite">Dans les 3 mois</option><option value="annee" data-t="d_d_annee">Dans l'année</option><option value="plus" data-t="d_d_plus">Plus tard / je me renseigne</option></select></div>
+    <div class="fg full"><label for="d_msg" data-t="d_msg">Parlez-nous de votre projet *</label><textarea id="d_msg" rows="4" maxlength="1000" required></textarea></div>
+    <div class="hp" aria-hidden="true"><label for="d_site">Site</label><input id="d_site" tabindex="-1" autocomplete="off"></div>
+    <div class="full"><button class="btn wa" id="d_btn" type="submit" data-t="d_btn">Envoyer ma demande</button><p class="fmMsg" id="d_rep" role="status"></p></div>
+  </form>
+</div></section>
+
+<section id="honneur"><div class="wrap">
+  <div class="kick rv" data-t="h_k">À l'honneur</div>
+  <h2 class="rv" data-t="h_h2">Ceux qui font Red Rebel</h2>
+  <p class="lead rv" data-t="h_l">Chaque mois, nous saluons l'équipe qui a le mieux servi nos clients et l'employé(e) choisi(e) par ses collègues. Merci à toutes nos équipes.</p>
+  <div class="hon" id="honGrid"></div>
+  <div class="card rv" style="margin-top:26px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div><h3 style="margin:0 0 4px" data-t="j_h">Travailler chez Red Rebel</h3><p data-t="j_p">Pompistes-caissiers, chauffeurs, aides : voyez les postes ouverts et envoyez votre candidature en ligne.</p></div><a class="btn red lJobs" href="/emplois/" data-t="j_btn">Voir les emplois</a></div>
+</div></section>
+
+<section class="dark" id="securite"><div class="wrap">
+  <div class="kick rv" data-t="q_k">Sécurité</div>
+  <h2 class="rv" data-t="q_h2">Le propane en toute sécurité</h2>
+  <p class="lead rv" data-t="q_l">Quatre gestes simples à la maison.</p>
+  <div class="tips" id="tips"></div>
+  <p style="margin:26px 0 0"><a class="btn gold lSecu" href="/securite/" data-t="q_more">Tous les conseils de sécurité</a></p>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+  <div class="kick rv" data-t="c_k">Contact</div>
+  <h2 class="rv" data-t="c_h2">Parlons de votre propane</h2>
+  <p class="lead rv" data-t="c_l">Acheter du propane, commander en vrac, ouvrir une station, une réclamation : écrivez-nous ou appelez-nous.</p>
+  <div class="ct" id="ctGrid"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="foot"><div><a class="brand" href="#top"><img src="/flamme.webp" alt="" width="40" height="40"><span><b>Red</b>Rebel</span></a><p style="margin:12px 0 0;max-width:30em" data-t="f_t">Stations de remplissage et livraison de propane en vrac en Haïti.</p></div>
+    <div class="fl"><a href="#services" data-t="n1">Services</a><a href="#zones" data-t="n2">Zones</a><a href="#vrac" data-t="n7">Livraison en vrac</a><a href="#station" data-t="n5">Ouvrir une station</a><a href="/securite/" data-t="n3" class="lSecu">Sécurité</a><a href="/emplois/" data-t="n8" class="lJobs">Emplois</a><a href="#contact" data-t="n4">Contact</a><a href="/app/" data-t="staff">Espace employés</a></div></div>
+  <div class="legal"><span>© <span id="yr"></span> Red Rebel Distribution</span><span data-t="f_c">Propane · Haïti</span></div>
+</div></footer>
+<a class="fab" id="fab" aria-label="WhatsApp" href="#contact"></a>
+
+<script>
+/* Ce que la direction donne : rien n'est inventé. Une ligne vide ne s'affiche pas. */
+var CONTACT = { tels: ['+509 4187 8810', '+509 4187 8805'], whatsappSurTels: true, mail: '' };   // numéros donnés par la direction le 26/11/2026
+var IWA = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.900l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4zm-3.2 3.800c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.300s1 2.7 1.1 2.900c.100.2 1.9 3 4.7 4.1 2.3.900 2.8.700 3.3.700.5-.100 1.6-.700 1.8-1.3.200-.600.2-1.2.200-1.3-.100-.100-.300-.200-.500-.300l-1.8-.900c-.200-.100-.400-.100-.600.100l-.800 1c-.100.2-.300.2-.500.1-.300-.100-1.1-.400-2.1-1.3-.800-.700-1.3-1.5-1.4-1.8-.100-.200 0-.400.1-.500l.400-.500c.100-.200.2-.300.3-.500.1-.200 0-.400 0-.500l-.800-1.900c-.200-.500-.400-.500-.600-.500h-.500z"/></svg>';
+var ITEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';
+var IPIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.500A7 7 0 0 0 5 9.500C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+var T = {
+  fr: { n1:'Services', n2:'Zones', n3:'Sécurité', n4:'Contact', n5:'Ouvrir une station', n6:'À l\'honneur', n7:'Livraison en vrac', n8:'Emplois',
+    v_k:'Livraison en vrac', v_h2:'Commandez du propane en vrac', v_l:'Restaurant, commerce, usine, école, hôpital ou station de remplissage : dites-nous ce dont vous avez besoin, nous vous rappelons avec une proposition. Le camion-citerne livre chez vous, au gallon, avec un bon de livraison à chaque passage.',
+    v_nom:'Nom et prénom *', v_ent:'Entreprise (facultatif)', v_mail:'Courriel (facultatif)', v_zone:'Ville ou zone de livraison *', v_genre:'Vous êtes *', v_g1:'Commerce, restaurant', v_g2:'Industrie, usine', v_g3:'Station de remplissage', v_g4:'École, hôpital, institution', v_g5:'Maison, résidence', v_g6:'Autre',
+    v_gal:'Quantité estimée (gallons)', v_freq:'Fréquence', v_f1:'Une seule fois', v_f2:'Chaque semaine', v_f3:'Chaque mois', v_f4:'Selon le besoin', v_msg:'Message (facultatif)', v_btn:'Demander une livraison', v_ok:'Merci ! Votre demande de livraison est bien reçue. Nous vous rappelons.', v_wa:'Ou sur WhatsApp', v_wamsg:'Bonjour, je voudrais une livraison de propane en vrac.',
+    j_h:'Travailler chez Red Rebel', j_p:'Pompistes-caissiers, chauffeurs, aides : voyez les postes ouverts et envoyez votre candidature en ligne.', j_btn:'Voir les emplois', q_more:'Tous les conseils de sécurité', staff:'Espace employés', eye:'Propane · Haïti',
+    h_k:'À l\'honneur', h_h2:'Ceux qui font Red Rebel', h_l:'Chaque mois, nous saluons l\'équipe qui a le mieux servi nos clients et l\'employé(e) choisi(e) par ses collègues. Merci à toutes nos équipes.', h_eq:'Équipe du mois', h_em:'Employé(e) du mois', h_eq_v:'La station qui a le mieux servi ses clients ce mois-ci, d\'après le RRD Challenge.', h_em_v:'Choisi(e) par ses collègues, qui votent chaque mois.', h_v:'Annoncé chaque mois', h_mois:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'], h1:'Le propane, <em>près de chez vous</em>.', hsub:'Red Rebel Distribution remplit vos bonbonnes dans ses stations et livre le propane en vrac par camion-citerne.',
+    wa:'Écrire sur WhatsApp', call:'Appeler', find:'Nos zones', p1:'Stations de remplissage', p1s:'Dans plusieurs régions d\'Haïti', p2:'Livraison en vrac', p2s:'Par camion-citerne, au gallon', p3:'Rempli au compteur', p3s:'Devant vous, à chaque fois',
+    s_k:'Nos services', s_h2:'Du propane pour la maison et pour l\'entreprise', s_l:'Que vous veniez avec une bonbonne ou que vous attendiez le camion, vous payez ce que le compteur indique.',
+    a_h:'Stations de remplissage', a_p:'Venez avec votre bonbonne : elle est remplie devant vous.', a1:'Bonbonnes de barbecue (20 lb)', a2:'Bonbonnes de 100 lb', a3:'Remplissage au compteur, au gallon',
+    b_h:'Livraison en vrac', b_p:'Pour les stations de remplissage, les entreprises et les gros consommateurs.', b1:'Camion-citerne chez vous', b2:'Un bon de livraison à chaque passage', b3:'Un seul interlocuteur pour vos commandes',
+    z_k:'Où nous trouver', z_h2:'Présents dans plusieurs régions d\'Haïti', z_l:'Nos stations et nos camions servent déjà plusieurs villes, et nous grandissons. Dites-nous où vous êtes : nous vous indiquons la station la plus proche ou nous organisons une livraison.', z_btn:'Trouver du propane près de chez moi', z_msg:'Bonjour, je cherche du propane. Je suis à : ',
+    o_k:'Partenaires', o_h2:'Vous voulez ouvrir une station de propane ?', o_l:'Vous avez un commerce, un terrain ou un projet de station dans votre ville ? Remplissez ce formulaire : nous vous recontactons. Nous livrons le propane en vrac aux stations de remplissage.',
+    d_nom:'Nom et prénom *', d_tel:'Téléphone (WhatsApp) *', d_mail:'Courriel *', d_ville:'Ville ou zone du projet *', d_terrain:'Avez-vous un terrain ou un local ?', d_choix:'— choisir —', d_t_oui:'Oui', d_t_cherche:'Je cherche encore', d_t_non:'Pas encore', d_delai:'Quand voulez-vous ouvrir ?', d_d_vite:'Dans les 3 mois', d_d_annee:'Dans l\'année', d_d_plus:'Plus tard / je me renseigne', d_msg:'Parlez-nous de votre projet *', d_btn:'Envoyer ma demande', d_envoi:'Envoi…', d_ok:'Merci ! Votre demande est bien reçue. Nous vous recontactons.', d_manque:'Remplissez les cases marquées *.', d_mailko:'Courriel invalide.', d_telko:'Numéro de téléphone incomplet.', d_trop:'Trop de demandes en ce moment. Réessayez dans une heure.', d_reseau:'Pas de connexion. Réessayez.',
+    q_k:'Sécurité', q_h2:'Le propane en toute sécurité', q_l:'Quatre gestes simples à la maison.', tips:['Gardez toujours la bonbonne debout, dans un endroit aéré.', 'Fermez le robinet après chaque utilisation.', 'Pour chercher une fuite, utilisez de l\'eau savonneuse, jamais une flamme.', 'Si vous sentez le gaz : fermez le robinet, ouvrez portes et fenêtres, n\'allumez rien.'],
+    c_k:'Contact', c_h2:'Parlons de votre propane', c_l:'Acheter du propane, commander en vrac, ouvrir une station, une réclamation : écrivez-nous ou appelez-nous.', c_tel:'Téléphone', c_mail:'Courriel', c_write:'Écrire', f_t:'Stations de remplissage et livraison de propane en vrac en Haïti.', f_c:'Propane · Haïti' },
+  ht: { n1:'Sèvis', n2:'Zòn', n3:'Sekirite', n4:'Kontak', n5:'Louvri yon estasyon', staff:'Espas anplwaye', eye:'Pwopàn · Ayiti', h1:'Gaz pwopàn, <em>toupre lakay ou</em>.', hsub:'Red Rebel Distribution plen bonbòn ou nan estasyon li yo, epi li livre gaz pwopàn an gwo ak kamyon sitèn.',
+    wa:'Ekri nou sou WhatsApp', call:'Rele', find:'Zòn nou yo', p1:'Estasyon ranplisaj', p1s:'Nan plizyè rejyon ann Ayiti', p2:'Livrezon an gwo', p2s:'Ak kamyon sitèn, pa galon', p3:'Plen sou konntè', p3s:'Devan ou, chak fwa',
+    s_k:'Sèvis nou yo', s_h2:'Gaz pwopàn pou kay ak pou biznis', s_l:'Kit ou vini ak yon bonbòn, kit w ap tann kamyon an, ou peye sa konntè a make.',
+    a_h:'Estasyon ranplisaj', a_p:'Vini ak bonbòn ou : nou plen li devan ou.', a1:'Bonbòn babekyou (20 liv)', a2:'Bonbòn 100 liv', a3:'Ranplisaj sou konntè, pa galon',
+    b_h:'Livrezon an gwo', b_p:'Pou estasyon ranplisaj, antrepriz ak gwo konsomatè.', b1:'Kamyon sitèn lakay ou', b2:'Yon bon livrezon chak fwa nou pase', b3:'Yon sèl moun pou tout kòmand ou yo',
+    z_k:'Ki kote pou jwenn nou', z_h2:'Nou nan plizyè rejyon ann Ayiti', z_l:'Estasyon nou yo ak kamyon nou yo deja ap sèvi plizyè vil, e n ap grandi. Di nou ki kote ou ye : n ap di ou ki estasyon ki pi pre a oswa n ap òganize yon livrezon.', z_btn:'Jwenn gaz pwopàn toupre lakay mwen', z_msg:'Bonjou, m ap chèche gaz pwopàn. Mwen nan zòn : ',
+    o_k:'Patnè', o_h2:'Ou vle louvri yon estasyon gaz pwopàn ?', o_l:'Ou gen yon biznis, yon teren oswa yon pwojè estasyon nan vil ou ? Ranpli fòmilè sa a : n ap kontakte ou. Nou livre gaz pwopàn an gwo bay estasyon ranplisaj yo.',
+    d_nom:'Non ak siyati *', d_tel:'Telefòn (WhatsApp) *', d_mail:'Imèl *', d_ville:'Vil oswa zòn pwojè a *', d_terrain:'Èske ou gen yon teren oswa yon lokal ?', d_choix:'— chwazi —', d_t_oui:'Wi', d_t_cherche:'M ap chèche toujou', d_t_non:'Poko', d_delai:'Kilè ou vle louvri ?', d_d_vite:'Nan 3 mwa', d_d_annee:'Nan ane a', d_d_plus:'Pita / m ap pran enfòmasyon', d_msg:'Pale nou de pwojè ou *', d_btn:'Voye demann mwen', d_envoi:'N ap voye…', d_ok:'Mèsi ! Nou resevwa demann ou. N ap kontakte ou.', d_manque:'Ranpli kaz ki gen * yo.', d_mailko:'Imèl la pa bon.', d_telko:'Nimewo telefòn nan pa konplè.', d_trop:'Gen twòp demann kounye a. Eseye ankò nan inèdtan.', d_reseau:'Pa gen koneksyon. Eseye ankò.',
+    q_k:'Sekirite', q_h2:'Sèvi ak gaz pwopàn an sekirite', q_l:'Kat ti jès senp lakay ou.', tips:['Toujou kenbe bonbòn nan kanpe, yon kote ki gen bon van.', 'Fèmen wobinè a chak fwa ou fin sèvi.', 'Pou chèche yon fuit, sèvi ak dlo savon, pa janm sèvi ak flanm.', 'Si ou pran sant gaz : fèmen wobinè a, louvri pòt ak fenèt, pa limen anyen.'],
+    c_k:'Kontak', c_h2:'Ann pale de gaz pwopàn ou', c_l:'Achte gaz pwopàn, kòmande an gwo, louvri yon estasyon, yon reklamasyon : ekri nou oswa rele nou.', c_tel:'Telefòn', c_mail:'Imèl', c_write:'Ekri', f_t:'Estasyon ranplisaj ak livrezon gaz pwopàn an gwo ann Ayiti.', f_c:'Pwopàn · Ayiti' },
+  en: { n1:'Services', n2:'Areas', n3:'Safety', n4:'Contact', n5:'Open a station', n6:'Our people', n7:'Bulk delivery', n8:'Jobs',
+    v_k:'Bulk delivery', v_h2:'Order bulk propane', v_l:'Restaurant, shop, factory, school, hospital or filling station: tell us what you need and we will call you back with an offer. Our tanker truck delivers to your site, by the gallon, with a delivery slip on every visit.',
+    v_nom:'Full name *', v_ent:'Company (optional)', v_mail:'Email (optional)', v_zone:'Delivery town or area *', v_genre:'You are *', v_g1:'Shop, restaurant', v_g2:'Industry, factory', v_g3:'Filling station', v_g4:'School, hospital, institution', v_g5:'Home, residence', v_g6:'Other',
+    v_gal:'Estimated quantity (gallons)', v_freq:'How often', v_f1:'Just once', v_f2:'Every week', v_f3:'Every month', v_f4:'When needed', v_msg:'Message (optional)', v_btn:'Request a delivery', v_ok:'Thank you! Your delivery request has been received. We will call you back.', v_wa:'Or on WhatsApp', v_wamsg:'Hello, I would like a bulk propane delivery.',
+    j_h:'Work at Red Rebel', j_p:'Pump attendants-cashiers, drivers, helpers: see the open positions and apply online.', j_btn:'See jobs', q_more:'All safety advice', staff:'Staff area',
+    h_k:'Our people', h_h2:'The people behind Red Rebel', h_l:'Every month we celebrate the team that served our customers best and the employee chosen by their coworkers. Thank you to all our teams.', h_eq:'Team of the month', h_em:'Employee of the month', h_eq_v:'The station that served its customers best this month, according to the RRD Challenge.', h_em_v:'Chosen by their coworkers, who vote every month.', h_v:'Announced every month', h_mois:['January','February','March','April','May','June','July','August','September','October','November','December'], eye:'Propane · Haiti', h1:'Propane, <em>close to home</em>.', hsub:'Red Rebel Distribution fills your cylinders at its stations and delivers bulk propane by tanker truck.',
+    wa:'Message us on WhatsApp', call:'Call', find:'Our areas', p1:'Filling stations', p1s:'In several regions of Haiti', p2:'Bulk delivery', p2s:'By tanker truck, by the gallon', p3:'Filled on the meter', p3s:'In front of you, every time',
+    s_k:'Our services', s_h2:'Propane for homes and for businesses', s_l:'Whether you bring a cylinder or wait for the truck, you pay what the meter shows.',
+    a_h:'Filling stations', a_p:'Bring your cylinder: it is filled in front of you.', a1:'Barbecue tanks (20 lb)', a2:'100 lb tanks', a3:'Filled on the meter, by the gallon',
+    b_h:'Bulk delivery', b_p:'For filling stations, businesses and large users.', b1:'Tanker truck to your site', b2:'A delivery slip on every visit', b3:'One contact for all your orders',
+    z_k:'Where to find us', z_h2:'Present in several regions of Haiti', z_l:'Our stations and trucks already serve several towns, and we are growing. Tell us where you are: we will point you to the nearest station or arrange a delivery.', z_btn:'Find propane near me', z_msg:'Hello, I am looking for propane. I am in: ',
+    o_k:'Partners', o_h2:'Want to open a propane station?', o_l:'Do you have a business, a piece of land or a station project in your town? Fill in this form and we will get back to you. We deliver bulk propane to filling stations.',
+    d_nom:'Full name *', d_tel:'Phone (WhatsApp) *', d_mail:'Email *', d_ville:'Town or area of the project *', d_terrain:'Do you have land or premises?', d_choix:'— choose —', d_t_oui:'Yes', d_t_cherche:'Still looking', d_t_non:'Not yet', d_delai:'When do you want to open?', d_d_vite:'Within 3 months', d_d_annee:'Within the year', d_d_plus:'Later / just looking', d_msg:'Tell us about your project *', d_btn:'Send my request', d_envoi:'Sending…', d_ok:'Thank you! Your request has been received. We will get back to you.', d_manque:'Fill in the boxes marked *.', d_mailko:'Invalid email.', d_telko:'Incomplete phone number.', d_trop:'Too many requests right now. Try again in an hour.', d_reseau:'No connection. Try again.',
+    q_k:'Safety', q_h2:'Using propane safely', q_l:'Four simple habits at home.', tips:['Always keep the cylinder upright, in a ventilated place.', 'Close the valve after every use.', 'To look for a leak, use soapy water, never a flame.', 'If you smell gas: close the valve, open doors and windows, and light nothing.'],
+    c_k:'Contact', c_h2:'Let\'s talk about your propane', c_l:'Buying propane, a bulk order, opening a station, a complaint: write or call us.', c_tel:'Phone', c_mail:'Email', c_write:'Write', f_t:'Propane filling stations and bulk delivery in Haiti.', f_c:'Propane · Haiti' }
+};
+var API_DEMANDES = 'https://script.google.com/macros/s/AKfycbzoU3mNR2w0l9VgB9qCRVARPc8DivIqbNUhisGzo9SnOpXW93_nCEitGHewdgwikQb6/exec';   // serveur de la direction (formulaire « ouvrir une station »)
+function envoyerDemande(ev) {
+  ev.preventDefault();
+  var t = T[document.documentElement.lang] || T.fr, g = function (id) { return document.getElementById(id); }, rep = g('d_rep'), b = g('d_btn');
+  var v = { nom: g('d_nom').value.trim(), telephone: g('d_tel').value.trim(), email: g('d_mail').value.trim(), ville: g('d_ville').value.trim(), terrain: g('d_terrain').value, delai: g('d_delai').value, message: g('d_msg').value.trim(), site: g('d_site').value, langue: document.documentElement.lang };
+  var manque = [['d_nom', v.nom.length < 2], ['d_tel', v.telephone.replace(/[^0-9]/g, '').length < 8], ['d_ville', v.ville.length < 2], ['d_mail', !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)], ['d_msg', v.message.length < 10]];
+  manque.forEach(function (m) { g(m[0]).classList.toggle('bad', m[1]); });
+  var err = manque.filter(function (m) { return m[1]; });
+  if (err.length) { rep.className = 'fmMsg err'; rep.textContent = err[0][0] === 'd_mail' && err.length === 1 && v.email ? t.d_mailko : err[0][0] === 'd_tel' && err.length === 1 && v.telephone ? t.d_telko : t.d_manque; g(err[0][0]).focus(); return; }
+  b.disabled = true; b.textContent = t.d_envoi; rep.className = 'fmMsg'; rep.textContent = '';
+  fetch(API_DEMANDES, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'demandeStation', payload: v }) })
+    .then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.ok) { g('fmStation').reset(); rep.className = 'fmMsg ok'; rep.textContent = t.d_ok; return; }
+      var c = d && d.erreur; rep.className = 'fmMsg err';
+      rep.textContent = c === 'trop' ? t.d_trop : c === 'email' ? t.d_mailko : c === 'telephone' ? t.d_telko : t.d_manque;
+      if (g('d_' + ({ nom: 'nom', telephone: 'tel', ville: 'ville', email: 'mail', message: 'msg' }[c] || ''))) g('d_' + ({ nom: 'nom', telephone: 'tel', ville: 'ville', email: 'mail', message: 'msg' }[c])).classList.add('bad');
+    }).catch(function () { rep.className = 'fmMsg err'; rep.textContent = t.d_reseau; })
+    .then(function () { b.disabled = false; b.textContent = t.d_btn; });
+}
+function envoyerVrac(ev) {
+  ev.preventDefault();
+  var t = T[document.documentElement.lang] || T.fr, tx = function (k) { return t[k] !== undefined ? t[k] : T.fr[k]; }, g = function (id) { return document.getElementById(id); }, rep = g('v_rep'), b = g('v_btn');
+  var v = { nom: g('v_nom').value.trim(), entreprise: g('v_ent').value.trim(), telephone: g('v_tel').value.trim(), email: g('v_mail').value.trim(), zone: g('v_zone').value.trim(), genre: g('v_genre').value, gallons: g('v_gal').value.trim(), frequence: g('v_freq').value, message: g('v_msg').value.trim(), site: g('v_site').value, langue: document.documentElement.lang };
+  var manque = [['v_nom', v.nom.length < 2], ['v_tel', v.telephone.replace(/[^0-9]/g, '').length < 8], ['v_zone', v.zone.length < 2], ['v_genre', !v.genre], ['v_mail', !!v.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)]];
+  manque.forEach(function (m) { g(m[0]).classList.toggle('bad', m[1]); });
+  var err = manque.filter(function (m) { return m[1]; });
+  if (err.length) { rep.className = 'fmMsg err'; rep.textContent = err[0][0] === 'v_mail' && err.length === 1 ? tx('d_mailko') : err[0][0] === 'v_tel' && err.length === 1 && v.telephone ? tx('d_telko') : tx('d_manque'); g(err[0][0]).focus(); return; }
+  b.disabled = true; b.textContent = tx('d_envoi'); rep.className = 'fmMsg'; rep.textContent = '';
+  fetch(API_DEMANDES, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'demandeLivraison', payload: v }) })
+    .then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.ok) { g('fmVrac').reset(); rep.className = 'fmMsg ok'; rep.textContent = tx('v_ok'); return; }
+      var c = d && d.erreur; rep.className = 'fmMsg err'; rep.textContent = c === 'trop' ? tx('d_trop') : c === 'email' ? tx('d_mailko') : c === 'telephone' ? tx('d_telko') : tx('d_manque');
+    }).catch(function () { rep.className = 'fmMsg err'; rep.textContent = tx('d_reseau'); })
+    .then(function () { b.disabled = false; b.textContent = tx('v_btn'); });
+}
+function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function lang(l) {
+  if (!T[l]) l = 'fr'; var t = T[l];
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-t]').forEach(function (e) { var k = e.getAttribute('data-t'), v = t[k] !== undefined ? t[k] : T.fr[k]; if (v !== undefined) e.innerHTML = v; });   // texte pas encore traduit : le français
+  var tel = (CONTACT.tels || [])[0] || '', num = tel.replace(/[^0-9]/g, ''), wa = CONTACT.whatsappSurTels && num ? 'https://wa.me/' + num : '';
+  document.getElementById('heroCta').innerHTML = (wa ? '<a class="btn wa" href="' + wa + '">' + IWA + t.wa + '</a>' : '') + (tel ? '<a class="btn line" href="tel:+' + num + '">' + ITEL + t.call + '</a>' : '') + '<a class="btn line" href="#zones">' + t.find + '</a>';
+  var fab = document.getElementById('fab'); fab.innerHTML = IWA; fab.href = wa || '#contact'; fab.style.display = wa ? '' : 'none';
+  document.getElementById('zCta').innerHTML = (wa ? '<a class="btn wa" href="' + wa + '?text=' + encodeURIComponent(t.z_msg) + '">' + IWA + t.z_btn + '</a>' : '') + (tel ? '<a class="btn line" href="tel:+' + num + '">' + ITEL + t.call + '</a>' : '');
+  var tx2 = function (k) { return t[k] !== undefined ? t[k] : T.fr[k]; };
+  document.getElementById('vWa').innerHTML = wa ? '<a class="btn wa" href="' + wa + '?text=' + encodeURIComponent(tx2('v_wamsg')) + '">' + IWA + tx2('v_wa') + '</a>' : '';
+  document.querySelectorAll('.lSecu').forEach(function (a) { a.href = l === 'en' ? '/en/safety/' : '/securite/'; });
+  document.querySelectorAll('.lJobs').forEach(function (a) { a.href = l === 'en' ? '/en/jobs/' : '/emplois/'; });
+  document.getElementById('tips').innerHTML = t.tips.map(function (x, i) { return '<div class="tip rv in"><div class="num">' + (i + 1) + '</div><p>' + x + '</p></div>'; }).join('');
+  var c = [];
+  (CONTACT.tels || []).forEach(function (n) { var d = n.replace(/[^0-9]/g, '');
+    c.push('<div class="ctc"><small>' + t.c_tel + (CONTACT.whatsappSurTels ? ' · WhatsApp' : '') + '</small><strong>' + esc(n) + '</strong><div class="acts">' + (CONTACT.whatsappSurTels ? '<a class="btn wa" href="https://wa.me/' + d + '">' + IWA + 'WhatsApp</a>' : '') + '<a class="btn dark" href="tel:+' + d + '">' + ITEL + t.call + '</a></div></div>'); });
+  if (CONTACT.mail) c.push('<div class="ctc" style="grid-column:1/-1"><small>' + t.c_mail + '</small><strong style="font-size:21px">' + esc(CONTACT.mail) + '</strong><div class="acts"><a class="btn red" href="mailto:' + esc(CONTACT.mail) + '">' + t.c_write + '</a></div></div>');
+  document.getElementById('ctGrid').innerHTML = c.join('');
+  document.querySelectorAll('.lang [data-l]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-l') === l); });
+  try { localStorage.setItem('rr_lang', l); } catch (e) { }
+  honAfficher();
+}
+/* À l'honneur : équipe et employé(e) du mois confirmés par la direction (prénoms seulement ; photo seulement avec l'accord de la personne). */
+var HON = null;
+function honAfficher() {
+  var sec = document.getElementById('honneur'), nav = document.querySelectorAll('.navHon');
+  var l = (HON && HON.liste) || [], t = T[document.documentElement.lang] || T.fr, tx = function (k) { return t[k] !== undefined ? t[k] : T.fr[k]; };
+  if (!l.length) {   // pas encore de gagnant : la page explique comment ils sont choisis
+    document.getElementById('honGrid').innerHTML = [['h_eq', 'h_eq_v'], ['h_em', 'h_em_v']].map(function (k) {
+      return '<div class="honc"><div class="ph np"><img class="fl" src="/flamme.webp" alt=""></div><div class="bd"><span class="tg">' + esc(tx(k[0])) + '</span>' +
+        '<p class="pq" style="font-style:normal">' + esc(tx(k[1])) + '</p><div class="st" style="margin-top:8px">' + esc(tx('h_v')) + '</div></div></div>';
+    }).join('');
+    return;
+  }
+  document.getElementById('honGrid').innerHTML = l.map(function (x) {
+    var m = String(x.mois || ''), mois = (tx('h_mois')[+m.slice(5, 7) - 1] || '') + ' ' + m.slice(0, 4);
+    var ok = /^https:\/\/drive\.google\.com\/thumbnail\?id=[\w-]+&sz=w800$/.test(x.photo || '');
+    return '<div class="honc"><div class="ph' + (ok ? '' : ' np') + '">' + (/^https:\/\/drive\.google\.com\/thumbnail\?id=[\w-]+&sz=w800$/.test(x.photo || '') ? '<img src="' + esc(x.photo) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<img class="fl" src="/flamme.webp" alt="">') + '</div>' +
+      '<div class="bd"><span class="tg">' + esc(tx(x.genre === 'equipe' ? 'h_eq' : 'h_em')) + ' · ' + esc(mois) + '</span><h3>' + esc((x.prenoms || []).join(', ')) + '</h3>' +
+      '<div class="st">' + esc(x.station || '') + '</div>' + (x.pourquoi ? '<p class="pq">« ' + esc(x.pourquoi) + ' »</p>' : '') + '</div></div>';
+  }).join('');
+}
+fetch(API_DEMANDES, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'honneur' }) })
+  .then(function (r) { return r.json(); }).then(function (d) { if (d && d.ok) { HON = d.data; honAfficher(); } }).catch(function () { });
+document.getElementById('yr').textContent = new Date().getFullYear();
+var l0 = document.documentElement.lang || 'fr';   // une adresse par langue (/, /ht/, /en/) : la page est déjà dans sa langue
+lang(l0);
+var hd = document.getElementById('hd'); function sc() { hd.classList.toggle('solid', window.scrollY > 30); } sc(); window.addEventListener('scroll', sc, { passive: true });
+if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 }); document.querySelectorAll('.rv:not(.in)').forEach(function (e) { io.observe(e); }); }
+else document.querySelectorAll('.rv').forEach(function (e) { e.classList.add('in'); });
+</script>
+</body>
+</html>
