@@ -120,30 +120,123 @@ var SU = { fr: '/securite/', en: '/en/safety/' };
 
 /* ---------- Emplois ---------- */
 var API = 'https://script.google.com/macros/s/AKfycbzoU3mNR2w0l9VgB9qCRVARPc8DivIqbNUhisGzo9SnOpXW93_nCEitGHewdgwikQb6/exec';
+/* Métiers chez RRD : affichés même sans poste ouvert. Pas de salaire, pas de lieux, rien sur nos méthodes internes. */
+var GENRES = ['Pompiste-caissier(ère)', 'Chauffeur de camion-citerne', 'Aide-chauffeur', 'Gérant(e) de station', 'Bureau / comptabilité', 'Entretien / mécanique', 'Magasinier(ère)', 'Agent(e) administratif(ve) et service client', 'Commercial(e) – ventes aux entreprises', 'Superviseur(e) des opérations', 'Autre'];
+var METIERS = [   // [genre (valeur du formulaire), groupe, fr, en] ; chaque langue : [titre, résumé, tâches, profil]
+  ['Pompiste-caissier(ère)', 'terrain',
+    ['Pompiste-caissier(ère)', 'Vous servez les clients à la station : remplissage des bouteilles de propane et encaissement.',
+      ['Accueillir les clients et remplir les bouteilles en suivant les règles de sécurité', 'Encaisser, rendre la monnaie juste et tenir la caisse en ordre', 'Garder la station propre, rangée et sûre', 'Rendre compte des ventes à la fin de chaque service'],
+      ['Honnêteté et sérieux avec l\'argent', 'Bon accueil, patience avec les clients', 'Savoir lire, écrire et compter', 'Ponctualité ; horaires par rotation, week-ends compris']],
+    ['Pump attendant-cashier', 'You serve customers at the station: filling propane cylinders and taking payment.',
+      ['Welcome customers and fill cylinders following the safety rules', 'Take payment, give correct change and keep the cash in order', 'Keep the station clean, tidy and safe', 'Report sales at the end of each shift'],
+      ['Honest and careful with money', 'Friendly and patient with customers', 'Able to read, write and count', 'Punctual; rotating hours, weekends included']]],
+  ['Gérant(e) de station', 'terrain',
+    ['Gérant(e) de station', 'Vous êtes responsable du bon fonctionnement d\'une station et de son équipe.',
+      ['Organiser l\'équipe et les horaires, former les nouveaux', 'Veiller au service client, à la sécurité et à la propreté', 'Suivre le stock, la caisse et les rapports de la station', 'Signaler les pannes et les besoins à la direction'],
+      ['Expérience en vente, en commerce ou en encadrement', 'Rigueur, honnêteté, sens des responsabilités', 'Savoir gérer une équipe et régler les problèmes avec calme', 'À l\'aise avec les chiffres et un téléphone']],
+    ['Station manager', 'You are responsible for running a station and its team.',
+      ['Organise the team and schedules, train new staff', 'Make sure customer service, safety and cleanliness are right', 'Follow the station\'s stock, cash and reports', 'Report breakdowns and needs to management'],
+      ['Experience in sales, retail or supervising people', 'Careful, honest and responsible', 'Able to lead a team and solve problems calmly', 'Comfortable with numbers and a smartphone']]],
+  ['Chauffeur de camion-citerne', 'terrain',
+    ['Chauffeur de camion-citerne', 'Vous livrez le propane en vrac aux stations et aux clients avec un camion-citerne.',
+      ['Conduire le camion en toute sécurité et respecter les tournées prévues', 'Faire les livraisons en suivant les règles de sécurité du propane', 'Vérifier le camion chaque jour et signaler toute anomalie', 'Remettre les documents de livraison signés'],
+      ['Permis de conduire valide pour poids lourds', 'Expérience de conduite de camion (citerne : un plus)', 'Prudence, calme et ponctualité', 'Honnêteté et respect des clients']],
+    ['Tanker truck driver', 'You deliver bulk propane to stations and customers with a tanker truck.',
+      ['Drive the truck safely and follow the planned routes', 'Make deliveries following propane safety rules', 'Check the truck every day and report any problem', 'Hand in signed delivery documents'],
+      ['Valid heavy-vehicle driving licence', 'Truck driving experience (tanker experience a plus)', 'Careful, calm and punctual', 'Honest and respectful with customers']]],
+  ['Aide-chauffeur', 'terrain',
+    ['Aide-chauffeur', 'Vous accompagnez le chauffeur et l\'aidez pendant les livraisons.',
+      ['Aider au branchement et au débranchement pendant les livraisons', 'Guider le camion pendant les manœuvres', 'Aider à vérifier et à garder le camion propre', 'Respecter et faire respecter les règles de sécurité'],
+      ['Bonne condition physique', 'Attentif(ve), prudent(e) et ponctuel(le)', 'Envie d\'apprendre (formation donnée)', 'Permis de conduire : un plus']],
+    ['Driver\'s helper', 'You go with the driver and help during deliveries.',
+      ['Help connect and disconnect during deliveries', 'Guide the truck while manoeuvring', 'Help check the truck and keep it clean', 'Follow the safety rules and make sure others do'],
+      ['Physically fit', 'Attentive, careful and punctual', 'Willing to learn (training given)', 'Driving licence a plus']]],
+  ['Entretien / mécanique', 'terrain',
+    ['Technicien(ne) d\'entretien / mécanique', 'Vous gardez les camions et l\'équipement des stations en bon état de marche.',
+      ['Faire l\'entretien préventif des camions et des équipements', 'Diagnostiquer et réparer les pannes', 'Noter chaque intervention et les pièces utilisées', 'Conseiller sur l\'achat de pièces et d\'outils'],
+      ['Expérience en mécanique de camions ou en équipements à gaz', 'Sens de la sécurité', 'Disponible pour les urgences', 'Rigueur et honnêteté']],
+    ['Maintenance technician / mechanic', 'You keep the trucks and station equipment in good working order.',
+      ['Carry out preventive maintenance on trucks and equipment', 'Diagnose and repair breakdowns', 'Record each job and the parts used', 'Advise on buying parts and tools'],
+      ['Experience in truck mechanics or gas equipment', 'Strong safety sense', 'Available for emergencies', 'Careful and honest']]],
+  ['Magasinier(ère)', 'terrain',
+    ['Magasinier(ère)', 'Vous gérez le magasin de pièces et d\'équipements.',
+      ['Recevoir, ranger et identifier les pièces et l\'équipement', 'Sortir le matériel demandé et noter chaque mouvement', 'Faire les inventaires et signaler ce qui manque', 'Garder le magasin propre, rangé et sûr'],
+      ['Organisation et rigueur', 'Honnêteté', 'Savoir lire, écrire et compter', 'À l\'aise avec un téléphone']],
+    ['Storekeeper', 'You run the store of spare parts and equipment.',
+      ['Receive, store and label parts and equipment', 'Issue the items requested and record every movement', 'Take stock counts and report what is missing', 'Keep the store clean, tidy and safe'],
+      ['Organised and careful', 'Honest', 'Able to read, write and count', 'Comfortable with a smartphone']]],
+  ['Bureau / comptabilité', 'bureau',
+    ['Comptable / assistant(e) comptable', 'Vous tenez les comptes de l\'entreprise à jour et justes.',
+      ['Enregistrer les ventes, les achats et les dépenses', 'Faire les rapprochements et suivre les paiements des clients', 'Préparer les rapports pour la direction', 'Classer les pièces justificatives'],
+      ['Formation en comptabilité', 'Maîtrise d\'Excel ou de Google Sheets (logiciel comptable : un plus)', 'Rigueur, discrétion et honnêteté', 'Français écrit correct']],
+    ['Accountant / accounting assistant', 'You keep the company\'s books up to date and accurate.',
+      ['Record sales, purchases and expenses', 'Reconcile accounts and follow customer payments', 'Prepare reports for management', 'File supporting documents'],
+      ['Accounting training', 'Good with Excel or Google Sheets (accounting software a plus)', 'Careful, discreet and honest', 'Good written French']]],
+  ['Agent(e) administratif(ve) et service client', 'bureau',
+    ['Agent(e) administratif(ve) et service client', 'Vous êtes la voix de Red Rebel au téléphone et sur WhatsApp, et vous soutenez le bureau.',
+      ['Répondre aux clients et aux demandes de livraison', 'Prendre les commandes et les transmettre à l\'équipe', 'Tenir les dossiers et les documents à jour', 'Aider la direction dans le travail de bureau'],
+      ['Bon accueil et politesse', 'Créole et français ; anglais : un plus', 'À l\'aise avec un ordinateur et WhatsApp', 'Organisation et discrétion']],
+    ['Office and customer service agent', 'You are Red Rebel\'s voice on the phone and on WhatsApp, and you support the office.',
+      ['Answer customers and delivery requests', 'Take orders and pass them to the team', 'Keep files and documents up to date', 'Help management with office work'],
+      ['Friendly and polite', 'Creole and French; English a plus', 'Comfortable with a computer and WhatsApp', 'Organised and discreet']]],
+  ['Commercial(e) – ventes aux entreprises', 'bureau',
+    ['Commercial(e) – ventes aux entreprises', 'Vous trouvez et suivez les clients qui achètent du propane en vrac : restaurants, hôtels, entreprises.',
+      ['Visiter et contacter de nouveaux clients', 'Présenter nos services et préparer les offres', 'Suivre les clients et leur satisfaction', 'Rendre compte de vos visites et résultats'],
+      ['Expérience en vente', 'Bon contact, persévérance', 'Créole et français ; anglais : un plus', 'Permis de conduire : un plus']],
+    ['Business sales representative', 'You find and follow customers who buy bulk propane: restaurants, hotels, businesses.',
+      ['Visit and contact new customers', 'Present our services and prepare offers', 'Follow up customers and their satisfaction', 'Report on your visits and results'],
+      ['Sales experience', 'Good with people, persistent', 'Creole and French; English a plus', 'Driving licence a plus']]],
+  ['Superviseur(e) des opérations', 'bureau',
+    ['Superviseur(e) des opérations', 'Vous coordonnez les stations et les livraisons pour que tout tourne bien chaque jour.',
+      ['Suivre les stations et les tournées de livraison', 'Visiter les stations et accompagner les gérants', 'Régler les problèmes et faire remonter les besoins', 'Veiller au respect des règles de sécurité partout'],
+      ['Expérience en gestion d\'opérations, de distribution ou de logistique', 'Leadership, calme et sens de l\'organisation', 'Permis de conduire', 'Disponible et sur le terrain']],
+    ['Operations supervisor', 'You coordinate the stations and deliveries so everything runs well every day.',
+      ['Follow the stations and delivery routes', 'Visit stations and support the managers', 'Solve problems and pass needs up to management', 'Make sure safety rules are followed everywhere'],
+      ['Experience in operations, distribution or logistics', 'Leadership, calm and well organised', 'Driving licence', 'Available and out in the field']]]
+];
+var METIERS_TXT = {
+  fr: { titre: 'Nos métiers', lead: 'Voici les métiers chez Red Rebel, même quand aucun poste n\'est ouvert. Si l\'un d\'eux vous intéresse, envoyez une candidature spontanée : nous la gardons pour les prochains recrutements.',
+    terrain: 'Stations et livraisons', bureau: 'Bureau', taches: 'Ce que vous ferez', profil: 'Ce que nous cherchons', postuler: 'Postuler pour ce métier' },
+  en: { titre: 'Our jobs', lead: 'These are the jobs at Red Rebel, even when no position is open. If one interests you, send an open application: we keep it for future hiring.',
+    terrain: 'Stations and deliveries', bureau: 'Office', taches: 'What you will do', profil: 'What we look for', postuler: 'Apply for this job' }
+};
+function metiersHtml(l) {
+  var t = METIERS_TXT[l], k = l === 'fr' ? 2 : 3;
+  var bloc = function (m) {
+    var x = m[k];
+    return '<details class="bloc metier"><summary><strong>' + x[0] + '</strong><span class="mut"> — ' + x[1] + '</span></summary>' +
+      '<div class="mcols"><div><h3>' + t.taches + '</h3><ul>' + x[2].map(function (y) { return '<li>' + y + '</li>'; }).join('') + '</ul></div>' +
+      '<div><h3>' + t.profil + '</h3><ul>' + x[3].map(function (y) { return '<li>' + y + '</li>'; }).join('') + '</ul></div></div>' +
+      '<button class="btn red" type="button" style="border:0;cursor:pointer;margin-top:12px" onclick="metier(\'' + attr(m[0]).replace(/'/g, '\\\'') + '\')">' + t.postuler + '</button></details>';
+  };
+  return '<h2 style="font-size:26px;margin-top:34px" id="metiers">' + t.titre + '</h2><p>' + t.lead + '</p>' +
+    ['terrain', 'bureau'].map(function (g) { return '<h3 style="margin:20px 0 10px">' + t[g] + '</h3>' + METIERS.filter(function (m) { return m[1] === g; }).map(bloc).join(''); }).join('');
+}
 var EMP = {
   fr: { url: '/emplois/', titre: 'Emplois chez Red Rebel Distribution : pompiste, chauffeur | Propane en Haïti', desc: 'Travaillez chez Red Rebel Distribution, propane en Haïti : postes ouverts (pompiste-caissier, chauffeur de camion-citerne, aide) et candidature en ligne avec CV.',
     kick: 'Emplois', h1: 'Travailler chez Red Rebel', lead: 'Nous cherchons des personnes sérieuses, honnêtes et accueillantes pour nos stations et nos camions. Choisissez un poste et envoyez votre candidature : nous appelons les personnes retenues.',
-    ouverts: 'Postes ouverts', aucun: 'Aucun poste ouvert pour le moment. Vous pouvez quand même envoyer une candidature spontanée.', charge: 'Chargement des postes…', postuler: 'Postuler', exig: 'Exigences',
+    ouverts: 'Postes ouverts', aucun: 'Aucun poste ouvert pour le moment. Découvrez nos métiers ci-dessous et envoyez une candidature spontanée.', charge: 'Chargement des postes…', postuler: 'Postuler', exig: 'Exigences',
     form: 'Votre candidature', poste: 'Poste *', spont: 'Candidature spontanée', genre: 'Métier souhaité', nom: 'Nom et prénom *', tel: 'Téléphone (WhatsApp) *', mail: 'Courriel (facultatif)', zone: 'Où habitez-vous ? (ville, zone) *',
     exp: 'Votre expérience', permis: 'Permis de conduire', oui: 'Oui', non: 'Non', choix: '— choisir —', dispo: 'Disponible à partir de', msg: 'Message (facultatif)', cv: 'CV ou lettre (PDF ou photo, 4 Mo au plus, facultatif)',
     accord: 'J\'accepte que Red Rebel Distribution garde ces informations pour le recrutement. *', envoyer: 'Envoyer ma candidature', envoi: 'Envoi…', ok: 'Merci ! Votre candidature est bien reçue. Nous appelons les personnes retenues.',
     manque: 'Remplissez les cases marquées *.', accordko: 'Cochez la case d\'accord pour envoyer votre candidature.', telko: 'Numéro de téléphone incomplet.', mailko: 'Courriel invalide.', fichierko: 'Fichier refusé : PDF, JPG ou PNG, 4 Mo au plus.', trop: 'Trop de candidatures en ce moment. Réessayez dans une heure.', reseau: 'Pas de connexion. Réessayez.',
-    genres: ['Pompiste-caissier(ère)', 'Chauffeur de camion-citerne', 'Aide-chauffeur', 'Gérant(e) de station', 'Bureau / comptabilité', 'Entretien / mécanique', 'Autre'] },
+    genres: GENRES },
   en: { url: '/en/jobs/', titre: 'Jobs at Red Rebel Distribution: pump attendant, driver | Propane in Haiti', desc: 'Work at Red Rebel Distribution, propane in Haiti: open positions (pump attendant-cashier, tanker truck driver, helper) and online application with CV.',
     kick: 'Jobs', h1: 'Work at Red Rebel', lead: 'We are looking for serious, honest and welcoming people for our stations and trucks. Choose a position and send your application: we call the people we select.',
-    ouverts: 'Open positions', aucun: 'No open position right now. You can still send an open application.', charge: 'Loading positions…', postuler: 'Apply', exig: 'Requirements',
+    ouverts: 'Open positions', aucun: 'No open position right now. See our jobs below and send an open application.', charge: 'Loading positions…', postuler: 'Apply', exig: 'Requirements',
     form: 'Your application', poste: 'Position *', spont: 'Open application', genre: 'Job you want', nom: 'Full name *', tel: 'Phone (WhatsApp) *', mail: 'Email (optional)', zone: 'Where do you live? (town, area) *',
     exp: 'Your experience', permis: 'Driving licence', oui: 'Yes', non: 'No', choix: '— choose —', dispo: 'Available from', msg: 'Message (optional)', cv: 'CV or letter (PDF or photo, 4 MB max, optional)',
     accord: 'I agree that Red Rebel Distribution keeps this information for recruitment. *', envoyer: 'Send my application', envoi: 'Sending…', ok: 'Thank you! Your application has been received. We call the people we select.',
     manque: 'Fill in the boxes marked *.', accordko: 'Tick the consent box to send your application.', telko: 'Incomplete phone number.', mailko: 'Invalid email.', fichierko: 'File refused: PDF, JPG or PNG, 4 MB max.', trop: 'Too many applications right now. Try again in an hour.', reseau: 'No connection. Try again.',
-    genres: ['Pompiste-caissier(ère)', 'Chauffeur de camion-citerne', 'Aide-chauffeur', 'Gérant(e) de station', 'Bureau / comptabilité', 'Entretien / mécanique', 'Autre'],
-    genresTxt: ['Pump attendant-cashier', 'Tanker truck driver', 'Driver\'s helper', 'Station manager', 'Office / accounting', 'Maintenance / mechanics', 'Other'] }
+    genres: GENRES,
+    genresTxt: ['Pump attendant-cashier', 'Tanker truck driver', 'Driver\'s helper', 'Station manager', 'Accounting', 'Maintenance / mechanics', 'Storekeeper', 'Office and customer service', 'Business sales', 'Operations supervisor', 'Other'] }
 };
 var EU = { fr: '/emplois/', en: '/en/jobs/' };
 ['fr', 'en'].forEach(function (l) {
   var s = EMP[l], gt = s.genresTxt || s.genres;
   var champ = function (id, lab, inp, plein) { return '<div class="fg' + (plein ? ' full' : '') + '"><label for="' + id + '">' + lab + '</label>' + inp + '</div>'; };
-  var corps = '<h2 style="font-size:26px">' + s.ouverts + '</h2><div id="postes"><p class="mut">' + s.charge + '</p></div>' +
+  var corps = '<style>.metier summary { cursor:pointer; list-style-position:outside; } .metier summary .mut { color:var(--mut); } .metier h3 { font-size:16px; margin:14px 0 6px; } .mcols { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:4px 26px; }</style>' +
+    '<h2 style="font-size:26px">' + s.ouverts + '</h2><div id="postes"><p class="mut">' + s.charge + '</p></div>' + metiersHtml(l) +
     '<h2 style="font-size:26px;margin-top:34px" id="form">' + s.form + '</h2><form class="fm" id="fmCand" novalidate onsubmit="envoyer(event)" style="border:1px solid var(--line);margin-top:10px">' +
     champ('c_poste', s.poste, '<select id="c_poste" onchange="majGenre()"><option value="">' + s.spont + '</option></select>') +
     champ('c_genre', s.genre, '<select id="c_genre" onchange="majGenre()"><option value="">' + s.choix + '</option>' + s.genres.map(function (g, i) { return '<option value="' + attr(g) + '">' + gt[i] + '</option>'; }).join('') + '</select>') +
@@ -200,7 +293,8 @@ var EU = { fr: '/emplois/', en: '/en/jobs/' };
       if (!f) return go('');
       var rd = new FileReader(); rd.onload = function () { go(rd.result); }; rd.readAsDataURL(f);
     }
-    window.envoyer = envoyer; window.choisir = choisir; window.majGenre = majGenre;
+    function metier(gn) { g('c_poste').value = ''; g('c_genre').value = gn; g('form').scrollIntoView({ behavior: 'smooth' }); }
+    window.envoyer = envoyer; window.choisir = choisir; window.majGenre = majGenre; window.metier = metier;
   }.toString().replace(/^function \(\) \{|\}$/g, '');
   ecrire(s.url.slice(1) + 'index.html', page({ l: l, url: s.url, urls: EU, titre: s.titre, desc: s.desc, kick: s.kick, h1: s.h1, lead: s.lead, corps: corps, script: script, jsonld: [ORG] }));
 });
