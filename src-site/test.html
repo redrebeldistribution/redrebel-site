@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Test de recrutement — Red Rebel Distribution</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/icon.png">
+<meta name="theme-color" content="#C21C34">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<!-- Page du test de recrutement en ligne. Aucune question ni réponse ici : tout vient du serveur, une question à la fois, avec le lien personnel du candidat. -->
+<style>
+  :root { --red:#C21C34; --red2:#8E1325; --gold:#E3BC1C; --gold2:#D49A15; --ink:#17110F; --mut:#6f6562; --bg:#FBF7F2; --line:#ece2d6; --ok:#1f7a3a; }
+  * { box-sizing:border-box; } html { -webkit-text-size-adjust:100%; }
+  body { margin:0; font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; font-size:17px; }
+  h1,h2,.brand,.btn { font-family:Sora,Inter,system-ui,sans-serif; }
+  .top { color:#fff; background:linear-gradient(155deg,var(--red) 0%,var(--red2) 80%); border-bottom:5px solid var(--gold); position:sticky; top:0; z-index:5; }
+  .bar { max-width:720px; margin:0 auto; padding:0 18px; display:flex; align-items:center; gap:12px; height:60px; }
+  .brand { display:flex; align-items:center; gap:9px; font-weight:800; font-size:18px; } .brand img { width:34px; height:34px; border-radius:50%; background:#fff; } .brand b { color:var(--gold); }
+  .sp { flex:1; } .chrono { font-family:Sora,sans-serif; font-weight:800; font-size:20px; background:rgba(0,0,0,.18); padding:4px 12px; border-radius:10px; min-width:84px; text-align:center; }
+  .chrono.bas { background:var(--gold); color:#2a1d00; }
+  main { max-width:720px; margin:0 auto; padding:22px 18px 60px; }
+  h1 { font-size:26px; line-height:1.15; margin:6px 0 10px; letter-spacing:-.4px; } h2 { font-size:20px; margin:0 0 10px; }
+  .box { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; margin:0 0 14px; }
+  .mut { color:var(--mut); font-size:15px; } ul { padding-left:20px; margin:8px 0; } li { margin:5px 0; }
+  .btn { display:flex; width:100%; align-items:center; justify-content:center; font-weight:700; font-size:17px; padding:15px 20px; border-radius:12px; border:0; cursor:pointer; background:var(--red); color:#fff; margin-top:14px; }
+  .btn.sec { background:#fff; color:var(--ink); border:1px solid var(--line); } .btn:disabled { opacity:.5; cursor:default; }
+  .lien { background:none; border:0; color:var(--mut); text-decoration:underline; font-size:14px; padding:10px 0; cursor:pointer; display:block; margin:6px auto 0; }
+  .meta { display:flex; justify-content:space-between; font-size:14px; color:var(--mut); margin-bottom:8px; }
+  .progr { height:6px; border-radius:6px; background:var(--line); overflow:hidden; margin-bottom:14px; } .progr i { display:block; height:100%; background:var(--gold2); }
+  .enonce { white-space:pre-line; font-size:18px; font-weight:500; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  .choix { display:grid; gap:10px; margin-top:16px; }
+  .choix button { text-align:left; font:inherit; font-size:16.5px; padding:14px 16px; border-radius:12px; border:2px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; -webkit-user-select:none; user-select:none; display:flex; gap:12px; }
+  .choix button b { flex:none; width:28px; height:28px; border-radius:50%; background:var(--bg); display:grid; place-items:center; font-size:14px; }
+  .choix button.on { border-color:var(--red); background:#fff4f4; } .choix button.on b { background:var(--red); color:#fff; }
+  .echelle button { justify-content:flex-start; }
+  textarea { width:100%; min-height:220px; font:inherit; font-size:16px; padding:12px; border-radius:12px; border:2px solid var(--line); resize:vertical; margin-top:14px; }
+  .cpt { text-align:right; font-size:13px; color:var(--mut); }
+  .chk { display:flex; gap:12px; align-items:flex-start; margin-top:12px; font-size:15.5px; } .chk input { width:22px; height:22px; flex:none; margin-top:2px; }
+  .err { background:#fff4f4; border:1px solid #f0c4c9; color:#8E1325; border-radius:12px; padding:12px 14px; margin:12px 0; font-size:15px; }
+  .okb { background:#eef8f0; border:1px solid #bfe3c8; color:var(--ok); border-radius:12px; padding:12px 14px; margin:12px 0; font-size:15px; }
+  #cam { position:fixed; right:10px; bottom:10px; width:88px; height:66px; border-radius:10px; object-fit:cover; border:2px solid #fff; box-shadow:0 4px 14px rgba(0,0,0,.25); display:none; z-index:6; background:#000; }
+  .calc { margin-top:14px; } .calc input { width:100%; font:inherit; padding:10px 12px; border-radius:10px; border:1px solid var(--line); } .calc .res { font-weight:700; margin-top:6px; min-height:24px; }
+  .centre { text-align:center; } .gros { font-size:52px; line-height:1; margin:10px 0; }
+  @media print { body { display:none; } }
+</style>
+</head>
+<body oncontextmenu="return false">
+<div class="top"><div class="bar"><div class="brand"><img src="/flamme.webp" alt="" width="34" height="34"><span><b>Red</b>Rebel</span></div><div class="sp"></div><div class="chrono" id="chrono" hidden></div></div></div>
+<main id="ecran"><div class="box centre mut">Chargement du test…</div></main>
+<video id="cam" autoplay muted playsinline></video>
+<canvas id="cv" width="320" height="240" hidden></canvas>
+<script>
+var API = '__API__';
+(function () {
+  var JETON = (location.hash || '').replace(/^#/, '').replace(/[^A-Za-z0-9]/g, '');
+  var APPAREIL = (function () { try { var a = localStorage.getItem('rrd_test_app'); if (!a) { a = ''; for (var i = 0; i < 24; i++) a += 'abcdefghjkmnpqrstuvwxyz23456789'.charAt(Math.floor(Math.random() * 31)); localStorage.setItem('rrd_test_app', a); } return a; } catch (e) { return 'sansstockage'; } })();
+  var E = null, enTest = false, envoi = false, file = [], flux = null, cameraOk = false, photosPrises = 0, prochainePhoto = 0, chronoFin = 0, minuteur = null, frappes = 0, insertionVue = false, largeur0 = window.innerWidth, redimVue = false;
+  var ECHELLE = ['Pas du tout d\'accord', 'Pas d\'accord', 'Ni l\'un ni l\'autre', 'D\'accord', 'Tout à fait d\'accord'];
+  function g(id) { return document.getElementById(id); }
+  function esc(x) { return String(x === undefined || x === null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function ecran(h) { g('ecran').innerHTML = h; window.scrollTo(0, 0); }
+  function signal(type, x) { if (!enTest) return; x = x || {}; x.type = type; file.push(x); }
+
+  /* ---------- Échanges avec le serveur ---------- */
+  function api(etape, extra, garder) {
+    var p = { jeton: JETON, etape: etape, appareil: APPAREIL, signaux: file.splice(0, 40) };
+    for (var k in extra) p[k] = extra[k];
+    return fetch(API, { method: 'POST', keepalive: !!garder, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'test', payload: p }) })
+      .then(function (r) { return r.json(); })
+      .catch(function (e) { file = p.signaux.concat(file); throw e; });
+  }
+  function envoyerSignaux() { if (file.length && enTest && !envoi) api('signaux', {}, true).catch(function () { }); }
+  function aller(etape, extra) {
+    if (envoi) return; envoi = true;
+    var b = document.querySelectorAll('#ecran button'); for (var i = 0; i < b.length; i++) b[i].disabled = true;
+    api(etape, extra || {}).then(function (d) { envoi = false; montrer(d); }).catch(function () {
+      envoi = false; for (var i = 0; i < b.length; i++) b[i].disabled = false;
+      var m = g('msg'); if (m) m.innerHTML = '<div class="err">Pas de connexion. Votre réponse n\'est pas perdue : vérifiez Internet, puis appuyez de nouveau.</div>';
+    });
+  }
+
+  /* ---------- Écrans ---------- */
+  function montrer(d) {
+    clearInterval(minuteur); g('chrono').hidden = true;
+    if (!d.ok) {
+      enTest = false; arreterCamera();
+      var t = { LIEN: 'Ce lien n\'est pas valide. Vérifiez que vous avez ouvert le lien complet reçu de Red Rebel.', EXPIRE: 'Ce lien a expiré. Demandez un nouveau lien à la personne qui vous l\'a envoyé.',
+        ANNULE: 'Ce test a été annulé ou remplacé par un nouveau lien. Utilisez le dernier lien reçu.', TROP: 'Trop d\'essais en peu de temps. Attendez quelques minutes, puis rouvrez le lien.' }[d.code];
+      return ecran('<div class="box"><h1>Test indisponible</h1><p>' + esc(t || d.erreur || 'Une erreur est survenue. Réessayez dans un moment.') + '</p></div>');
+    }
+    E = d;
+    if (d.etat === 'accueil') return accueil(d);
+    if (d.etat === 'fini') { enTest = false; arreterCamera(); try { sessionStorage.removeItem('rrd_test'); } catch (e) { }
+      return ecran('<div class="box centre"><div class="gros">✅</div><h1>Merci' + (d.prenom ? ', ' + esc(d.prenom) : '') + ' !</h1><p>Votre test est terminé et vos réponses sont enregistrées. L\'équipe de Red Rebel vous contactera.</p><p class="mut">Vous pouvez fermer cette page.</p></div>'); }
+    enTest = true;
+    if (!flux && cameraOk === false && d.photos < d.photos_max && sessionStorageGet()) reprendreCamera();
+    if (d.etat === 'pause') { if (flux && !photosPrises) { prochainePhoto = Date.now() + 3 * 60000; setTimeout(function () { photo('début'); }, 800); } return pause(d); }
+    if (d.etat === 'question') return question(d);
+  }
+  function sessionStorageGet() { try { return sessionStorage.getItem('rrd_test') === 'camera'; } catch (e) { return false; } }
+  function accueil(d) {
+    var tot = d.parties.reduce(function (s, p) { return s + p.minutes; }, 0);
+    ecran('<div class="box"><h1>Bonjour ' + esc(d.prenom) + '</h1><p>Voici votre test pour le poste : <b>' + esc(d.poste) + '</b>.</p>' +
+      '<p><b>' + d.parties.length + ' partie' + (d.parties.length > 1 ? 's' : '') + '</b>, environ <b>' + tot + ' minutes</b> en tout :</p><ul>' + d.parties.map(function (p) { return '<li>' + esc(p.titre) + ' — ' + p.minutes + ' min</li>'; }).join('') + '</ul>' +
+      '<p class="mut">Ce lien est personnel. Il marche jusqu\'au ' + esc(String(d.expire_le).slice(0, 16).split(' ').map(function (x, i) { return i ? 'à ' + x.replace(':', ' h ') : x.split('-').reverse().join('/'); }).join(' ')) + ', et une seule fois.</p></div>' +
+      '<div class="box"><h2>Avant de commencer</h2><ul>' +
+      '<li>Prévoyez un moment calme, sans interruption. Une bonne connexion Internet suffit (téléphone ou ordinateur).</li>' +
+      '<li>Les questions viennent une par une. Chaque partie a un temps limité. On ne peut pas revenir en arrière.</li>' +
+      '<li>Faites le test seul, sans aide et sans chercher les réponses. Il n\'y a rien à préparer.</li>' +
+      '<li>Pour être juste avec tous les candidats, la page note quand vous la quittez, quand vous copiez ou collez du texte, et si le test est ouvert sur un autre appareil.</li>' +
+      '<li>Si vous l\'acceptez, la caméra prend quelques photos pendant le test (8 au plus), pour vérifier que c\'est bien vous qui le faites.</li></ul>' +
+      '<p class="mut">Ces informations servent seulement au recrutement chez Red Rebel. Elles restent privées et ne sont montrées à personne d\'autre.</p>' +
+      '<label class="chk"><input type="checkbox" id="acc"><span>J\'ai lu ces règles et je suis d\'accord pour passer le test dans ces conditions.</span></label>' +
+      '<label class="chk"><input type="checkbox" id="camok" checked><span>J\'accepte que la caméra prenne quelques photos de moi pendant le test.</span></label>' +
+      '<div id="msg"></div><button class="btn" id="go">Commencer le test</button></div>');
+    g('go').onclick = function () {
+      if (!g('acc').checked) { g('msg').innerHTML = '<div class="err">Cochez la case « J\'ai lu ces règles » pour commencer.</div>'; return; }
+      var veut = g('camok').checked;
+      (veut ? ouvrirCamera() : Promise.resolve(false)).then(function (ok) {
+        try { sessionStorage.setItem('rrd_test', ok ? 'camera' : 'oui'); } catch (e) { }
+        enTest = true;
+        aller('commencer', { accord: true, camera: !!ok, navigateur: navigator.userAgent.slice(0, 180) + ' | écran ' + screen.width + 'x' + screen.height });
+      });
+    };
+  }
+  function pause(d) {
+    var p = d.partie;
+    ecran('<div class="box"><div class="meta"><span>Partie ' + p.numero + ' sur ' + p.total + '</span><span>' + p.nb + ' question' + (p.nb > 1 ? 's' : '') + '</span></div>' +
+      '<h1>' + esc(p.titre) + '</h1><p>Vous aurez <b>' + p.minutes + ' minutes</b>. Le minuteur démarre quand vous appuyez sur le bouton.</p>' +
+      (p.titre === 'Style de travail' ? '<p class="mut">Il n\'y a pas de bonne ou de mauvaise réponse. Répondez honnêtement, comme vous êtes vraiment.</p>' : '') +
+      (p.calculatrice ? '<p class="mut">Une calculatrice est prévue sur la page pour cette partie. Pas besoin d\'une autre application.</p>' : '<p class="mut">Pas de calculatrice pour cette partie.</p>') +
+      (p.numero > 1 ? '<p class="mut">Vous pouvez faire une courte pause avant de commencer, mais le test doit être fini aujourd\'hui.</p>' : '') +
+      '<div id="msg"></div><button class="btn" id="go">Commencer la partie ' + p.numero + '</button></div>');
+    g('go').onclick = function () { aller('partie'); };
+  }
+  function question(d) {
+    var q = d.question, p = d.partie, choisi = null;
+    frappes = 0; insertionVue = false;
+    var h = '<div class="meta"><span>' + esc(p.titre) + ' · partie ' + p.numero + '/' + p.total + '</span><span>Question ' + q.numero + ' / ' + p.nb + '</span></div>' +
+      '<div class="progr"><i style="width:' + Math.round((q.numero - 1) / p.nb * 100) + '%"></i></div><div class="box"><div class="enonce">' + esc(q.texte) + '</div>';
+    if (q.type === 'choix') h += '<div class="choix">' + q.choix.map(function (c, i) { return '<button data-i="' + i + '"><b>' + 'ABCD'.charAt(i) + '</b><span>' + esc(c) + '</span></button>'; }).join('') + '</div>';
+    if (q.type === 'echelle') h += '<div class="choix echelle">' + ECHELLE.map(function (c, i) { return '<button data-i="' + (i + 1) + '"><b>' + (i + 1) + '</b><span>' + c + '</span></button>'; }).join('') + '</div>';
+    if (q.type === 'ecrit') h += '<textarea id="txt" maxlength="2500" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Écrivez votre réponse ici…"></textarea><div class="cpt" id="cpt">0 / 2500</div>';
+    h += '<div id="msg"></div><button class="btn" id="ok" disabled>' + (q.numero === p.nb ? 'Valider et finir la partie' : 'Valider') + '</button><button class="lien" id="passer">Passer cette question</button></div>';
+    if (p.calculatrice) h += '<div class="box calc"><b>Calculatrice</b><input id="calc" inputmode="decimal" placeholder="Ex. : 15000 - 6000 ou 40000 * 18 / 100" autocomplete="off"><div class="res" id="res"></div></div>';
+    ecran(h);
+    var btns = document.querySelectorAll('.choix button');
+    for (var i = 0; i < btns.length; i++) btns[i].onclick = function () { for (var j = 0; j < btns.length; j++) btns[j].classList.remove('on'); this.classList.add('on'); choisi = Number(this.getAttribute('data-i')); g('ok').disabled = false; };
+    var ta = g('txt');
+    if (ta) {
+      ta.addEventListener('input', function (ev) {
+        frappes++;
+        var it = ev.inputType || '', n = ev.data ? ev.data.length : 0;
+        if (!insertionVue && (/^insertFrom(Paste|Drop)/.test(it) || n > 25)) { insertionVue = true; signal('insertion'); }
+        g('cpt').textContent = ta.value.length + ' / 2500'; g('ok').disabled = ta.value.trim().length < 10;
+      });
+      ta.addEventListener('drop', function (ev) { ev.preventDefault(); signal('coller'); });
+    }
+    var calc = g('calc');
+    if (calc) calc.addEventListener('input', function () {
+      var x = calc.value.replace(/\s+/g, '').replace(/,/g, '.').replace(/[x×]/g, '*').replace(/÷/g, '/').replace(/%/g, '/100');
+      if (!x) { g('res').textContent = ''; return; }
+      if (!/^[0-9.+\-*/()]+$/.test(x)) { g('res').textContent = 'Chiffres et + − × ÷ seulement'; return; }
+      try { var v = Function('"use strict";return (' + x + ')')(); g('res').textContent = isFinite(v) ? '= ' + (Math.round(v * 10000) / 10000).toLocaleString('fr-FR') : ''; } catch (e) { g('res').textContent = '…'; }
+    });
+    g('ok').onclick = function () {
+      var x = { n: q.n };
+      if (q.type === 'choix') x.choix = choisi; if (q.type === 'echelle') x.valeur = choisi;
+      if (q.type === 'ecrit') { x.texte = ta.value; x.frappes = frappes; }
+      if ((q.type !== 'ecrit' && choisi === null)) return;
+      aller('repondre', x);
+    };
+    g('passer').onclick = function () {   // pas de confirm() : la fenêtre du navigateur compterait comme une sortie de la page
+      if (this.getAttribute('data-sur')) return aller('repondre', { n: q.n, passer: true });
+      this.setAttribute('data-sur', '1'); this.textContent = 'Appuyez encore pour passer (pas de retour possible)';
+    };
+    chronoFin = Date.now() + d.reste_ms;
+    var tic = function () {
+      var r = Math.max(0, chronoFin - Date.now()), s = Math.ceil(r / 1000), c = g('chrono');
+      c.hidden = false; c.textContent = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); c.className = 'chrono' + (s <= 120 ? ' bas' : '');
+      if (r <= 0) {
+        clearInterval(minuteur);
+        if (q.type === 'ecrit' && ta && ta.value.trim().length >= 10) { aller('repondre', { n: q.n, texte: ta.value, frappes: frappes }); return; }   // le temps finit : on envoie ce qui est écrit
+        setTimeout(function () { aller('etat'); }, 1500);
+      }
+    };
+    tic(); minuteur = setInterval(tic, 500);
+    if (flux && photosPrises && photosPrises < E.photos_max && Date.now() > prochainePhoto) { prochainePhoto = Date.now() + (3 + Math.random() * 6) * 60000; setTimeout(function () { photo('pendant ' + p.titre); }, 2000 + Math.random() * 8000); }
+  }
+
+  /* ---------- Caméra (seulement avec l'accord du candidat) ---------- */
+  function ouvrirCamera() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve(false);
+    return navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 320, height: 240 }, audio: false }).then(function (s) {
+      flux = s; cameraOk = true; var v = g('cam'); v.srcObject = s; v.style.display = 'block';
+      s.getVideoTracks().forEach(function (t) { t.onended = function () { signal('camera_coupee'); envoyerSignaux(); g('cam').style.display = 'none'; flux = null; }; });
+      return true;
+    }).catch(function () { return false; });
+  }
+  function reprendreCamera() { cameraOk = null; ouvrirCamera().then(function (ok) { if (!ok) { signal('camera_coupee'); cameraOk = false; } }); }
+  function arreterCamera() { if (flux) flux.getTracks().forEach(function (t) { t.onended = null; t.stop(); }); flux = null; g('cam').style.display = 'none'; }
+  function photo(moment) {
+    if (!flux || !enTest) return;
+    var v = g('cam'), c = g('cv'); if (!v.videoWidth) return;
+    c.getContext('2d').drawImage(v, 0, 0, 320, 240);
+    photosPrises++;
+    api('photo', { image: c.toDataURL('image/jpeg', 0.6), moment: moment }).then(function (d) { if (d && d.ok) E.photos = d.photos; }).catch(function () { });
+  }
+
+  /* ---------- Signes notés pendant le test ---------- */
+  var absentDepuis = 0;
+  function depart() { if (enTest && !absentDepuis) absentDepuis = Date.now(); }
+  function retour() {
+    if (!absentDepuis) return;
+    var ms = Date.now() - absentDepuis; absentDepuis = 0;
+    if (ms >= 1500 && enTest) { signal('sortie', { ms: ms }); envoyerSignaux(); }
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { depart(); } else retour(); });
+  window.addEventListener('blur', depart); window.addEventListener('focus', retour);
+  window.addEventListener('pagehide', function () { if (enTest && absentDepuis === 0) { signal('sortie', { ms: 0 }); } envoyerSignaux(); });
+  document.addEventListener('copy', function (e) { if (enTest) { e.preventDefault(); signal('copier'); } });
+  document.addEventListener('cut', function (e) { if (enTest) { e.preventDefault(); signal('copier'); } });
+  document.addEventListener('paste', function (e) { if (enTest) { e.preventDefault(); signal('coller'); } });
+  document.addEventListener('contextmenu', function (e) { if (enTest) { e.preventDefault(); signal('clic_droit'); } });
+  document.addEventListener('keydown', function (e) {
+    if (!enTest) return;
+    if (e.key === 'PrintScreen' || ((e.metaKey || e.ctrlKey) && e.shiftKey && /^[345s]$/i.test(e.key))) signal('capture');
+    if ((e.metaKey || e.ctrlKey) && /^[ps]$/i.test(e.key)) e.preventDefault();
+  });
+  window.addEventListener('resize', function () { if (enTest && !redimVue && window.innerWidth < largeur0 * 0.6 && window.innerWidth < 700) { redimVue = true; signal('redimension'); } });
+  window.addEventListener('beforeunload', function (e) { if (enTest && E && E.etat === 'question') { e.preventDefault(); e.returnValue = ''; } });
+
+  if (!JETON) return ecran('<div class="box"><h1>Lien incomplet</h1><p>Ouvrez le lien complet reçu de Red Rebel (il se termine par une longue suite de lettres et de chiffres).</p></div>');
+  api('ouvrir', {}).then(montrer).catch(function () { ecran('<div class="box"><h1>Pas de connexion</h1><p>Vérifiez Internet, puis rechargez la page.</p></div>'); });
+})();
+</script>
+</body>
+</html>
