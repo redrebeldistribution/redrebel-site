@@ -299,9 +299,13 @@ var EU = { fr: '/emplois/', en: '/en/jobs/' };
   ecrire(s.url.slice(1) + 'index.html', page({ l: l, url: s.url, urls: EU, titre: s.titre, desc: s.desc, kick: s.kick, h1: s.h1, lead: s.lead, corps: corps, script: script, jsonld: [ORG] }));
 });
 
+/* ---------- Test de recrutement en ligne (lien personnel envoyé par la direction ; pas dans le plan du site) ----------
+ * Aucune question ici : la page reçoit les questions du serveur, une à la fois, avec le lien du candidat. */
+ecrire('test/index.html', fs.readFileSync(path.join(__dirname, 'test.html'), 'utf8').replace('__API__', API));
+
 /* ---------- Plan du site et robots ---------- */
 var urls = [['/', ACC], ['/ht/', ACC], ['/en/', ACC], ['/securite/', SU], ['/en/safety/', SU], ['/emplois/', EU], ['/en/jobs/', EU], ['/app/', null]];
 ecrire('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls.map(function (u) {
   return '  <url><loc>' + SITE + u[0] + '</loc><lastmod>' + AUJ + '</lastmod>' + (u[1] ? Object.keys(u[1]).map(function (l) { return '<xhtml:link rel="alternate" hreflang="' + l + '" href="' + SITE + u[1][l] + '"/>'; }).join('') : '') + '</url>';
 }).join('\n') + '\n</urlset>\n');
-ecrire('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /src-site/\n\nSitemap: ' + SITE + '/sitemap.xml\n');
+ecrire('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /src-site/\nDisallow: /test/\n\nSitemap: ' + SITE + '/sitemap.xml\n');
