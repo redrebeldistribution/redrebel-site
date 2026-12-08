@@ -39,6 +39,11 @@
   .brand img { width:40px; height:40px; border-radius:50%; background:#fff; } .brand b { color:var(--gold); font-weight:800; }
   nav { display:none; gap:26px; margin-left:26px; font-weight:600; font-size:15px; } nav a { opacity:.9; } nav a:hover { opacity:1; color:var(--gold); }
   .sp { flex:1; }
+  .hJobs { color:#fff; font-weight:700; font-size:12.5px; border:1px solid rgba(255,255,255,.4); border-radius:999px; padding:6px 10px; white-space:nowrap; }
+  @media (max-width:420px) { .bar { gap:7px; } .brand { font-size:17px; gap:7px; } .brand img { width:32px; height:32px; } .lang a, .lang button { padding:6px 7px; font-size:12px; } .hJobs { padding:6px 9px; font-size:12px; } .btn { white-space:normal; max-width:100%; } }
+  @media (max-width:345px) { .brand span { display:none; } }
+  html, body { overflow-x:clip; }   /* pas de défilement de côté sur les petits téléphones */   /* lien Emplois sur téléphone (le menu du haut n'y est pas) */
+  .hJobs:hover { color:var(--gold); }
   .lang { display:flex; border:1px solid rgba(255,255,255,.4); border-radius:999px; overflow:hidden; }
   .lang a, .lang button { background:none; border:0; color:#fff; font:inherit; font-size:12.5px; font-weight:700; padding:6px 10px; cursor:pointer; letter-spacing:.4px; }
   .lang a.on, .lang button.on { background:#fff; color:var(--red); }
@@ -107,14 +112,15 @@
   .rv { opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; } .rv.in { opacity:1; transform:none; }
   @media (prefers-reduced-motion:reduce) { .rv { opacity:1; transform:none; transition:none; } .seal::before { animation:none; } html { scroll-behavior:auto; } }
   @media (min-width:760px) { .stripIn { grid-template-columns:repeat(3,1fr); gap:28px; } .pt { border-top:0; padding:26px 0; } .cards.c2 { grid-template-columns:1fr 1fr; } .cards.c3 { grid-template-columns:repeat(3,1fr); } .tips { grid-template-columns:1fr 1fr; } .ct { grid-template-columns:1fr 1fr; } .foot { grid-template-columns:1.2fr 1fr; align-items:start; } }
-  @media (min-width:900px) { nav { display:flex; } .heroIn { grid-template-columns:1.2fr .8fr; } .hero { padding:150px 0 120px; } .seal { width:300px; margin-top:0; } }
+  @media (min-width:900px) { nav { display:flex; } .hJobs { display:none; } .heroIn { grid-template-columns:1.2fr .8fr; } .hero { padding:150px 0 120px; } .seal { width:300px; margin-top:0; } }
 </style>
 </head>
 <body>
 <header id="hd"><div class="wrap bar">
   <a class="brand" href="#top"><img src="/flamme.webp" alt="" width="40" height="40"><span><b>Red</b>Rebel</span></a>
-  <nav><a href="#services" data-t="n1">Sèvis</a><a href="#zones" data-t="n2">Zòn</a><a href="#vrac" data-t="n7">Livraison en vrac</a><a href="#station" data-t="n5">Louvri yon estasyon</a><a href="#honneur" data-t="n6" class="navHon">À l'honneur</a><a href="#securite" data-t="n3">Sekirite</a><a href="#contact" data-t="n4">Kontak</a></nav>
+  <nav><a href="#services" data-t="n1">Sèvis</a><a href="#zones" data-t="n2">Zòn</a><a href="#vrac" data-t="n7">Livraison en vrac</a><a href="#station" data-t="n5">Louvri yon estasyon</a><a href="#honneur" data-t="n6" class="navHon">À l'honneur</a><a href="#securite" data-t="n3">Sekirite</a><a href="/emplois/" data-t="n8" class="lJobs">Emplois</a><a href="#contact" data-t="n4">Kontak</a></nav>
   <div class="sp"></div>
+  <a class="hJobs lJobs" href="/emplois/" data-t="n8">Emplois</a>
   <div class="lang" role="group" aria-label="Langue"><a data-l="fr" href="/" hreflang="fr">FR</a><a data-l="ht" class="on" href="/ht/" hreflang="ht">KR</a><a data-l="en" href="/en/" hreflang="en">EN</a></div>
 </div></header>
 
